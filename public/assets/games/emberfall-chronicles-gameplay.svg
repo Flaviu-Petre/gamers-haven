@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="efg-lava" cx="55%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#4e1a12"/>
+      <stop offset="100%" stop-color="#170b0d"/>
+    </radialGradient>
+    <filter id="efg-glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#efg-lava)"/>
+  <!-- Isometric dungeon tiles -->
+  <g stroke="#3d1e1b" stroke-width="1.5" fill="#231214" opacity="0.85">
+    <polygon points="400,110 660,235 400,360 140,235"/>
+    <line x1="270" y1="172" x2="530" y2="298"/>
+    <line x1="270" y1="298" x2="530" y2="172"/>
+    <line x1="335" y1="141" x2="595" y2="266"/>
+    <line x1="205" y1="204" x2="465" y2="329"/>
+  </g>
+  <!-- Lava moat cracks -->
+  <path d="M90,235 L140,235 L400,360 L660,235 L710,235" stroke="#ff6d00" stroke-width="5" fill="none" filter="url(#efg-glow)"/>
+  <!-- Knight casting flame wave -->
+  <g transform="translate(290, 245)">
+    <ellipse cx="0" cy="24" rx="22" ry="10" fill="#000" opacity="0.5"/>
+    <path d="M-14,22 L-10,-26 L12,-26 L16,22 Z" fill="#4e342e" stroke="#ffb74d" stroke-width="1.5"/>
+    <circle cx="0" cy="-34" r="10" fill="#2b1715" stroke="#ffb74d" stroke-width="1.5"/>
+    <!-- Fiery wave spell -->
+    <path d="M18,-10 Q95,-50 175,-20 Q115,15 18,12 Z" fill="#ff9100" opacity="0.85" filter="url(#efg-glow)"/>
+  </g>
+  <!-- Boss Stone Golem -->
+  <g transform="translate(505, 210)">
+    <ellipse cx="0" cy="46" rx="40" ry="16" fill="#000" opacity="0.55"/>
+    <polygon points="-32,-38 32,-38 42,24 -42,24" fill="#37282b" stroke="#ff5722" stroke-width="2.5"/>
+    <rect x="-20" y="-20" width="12" height="8" fill="#ffab00" filter="url(#efg-glow)"/>
+    <rect x="8" y="-20" width="12" height="8" fill="#ffab00" filter="url(#efg-glow)"/>
+    <path d="M-12,4 L0,-6 L12,4 L0,14 Z" fill="#ff6d00" filter="url(#efg-glow)"/>
+  </g>
+  <!-- BOSS HEALTH BAR TOP CENTER -->
+  <g transform="translate(210, 18)">
+    <text x="190" y="14" text-anchor="middle" fill="#ffcc80" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="2">IGNIS, WARDEN OF ASH</text>
+    <rect x="0" y="22" width="380" height="12" rx="4" fill="#1a0b0d" stroke="#ff8f00" stroke-width="1.2"/>
+    <rect x="2" y="24" width="248" height="8" rx="3" fill="#e64a19"/>
+  </g>
+  <!-- RPG ORBS HUD BOTTOM LEFT -->
+  <g transform="translate(28, 355)">
+    <circle cx="34" cy="36" r="30" fill="#2c0b0e" stroke="#ffb74d" stroke-width="2"/>
+    <path d="M8,40 A26,26 0 1,0 60,40 Z" fill="#d32f2f"/>
+    <text x="34" y="42" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="700">HP</text>
+    <circle cx="104" cy="36" r="30" fill="#0b1a2c" stroke="#ffb74d" stroke-width="2"/>
+    <path d="M78,34 A26,26 0 1,0 130,34 Z" fill="#1976d2"/>
+    <text x="104" y="42" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="700">MP</text>
+  </g>
+  <!-- Mini-map TOP RIGHT -->
+  <g transform="translate(682, 18)">
+    <circle cx="48" cy="48" r="44" fill="#12090a" fill-opacity="0.85" stroke="#ffb74d" stroke-width="2"/>
+    <polygon points="48,20 76,48 48,76 20,48" fill="none" stroke="#6d4c41" stroke-width="1.5"/>
+    <circle cx="42" cy="52" r="4" fill="#4fc3f7"/>
+    <circle cx="58" cy="42" r="5" fill="#ff3d00"/>
+  </g>
+</svg>

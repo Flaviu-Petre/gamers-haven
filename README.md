@@ -31,20 +31,25 @@ Fiecare membru are foldere și fișiere dedicate pentru a evita conflictele în 
 
 ```text
 src/app/
-├── app.routes.ts                 # [Membru 2] Sistemul de rutare Angular
+├── app.routes.ts                 # [Membru 2] Sistemul de rutare Angular (Home, Postcard lazy, 404)
+├── data/
+│   └── games.data.ts             # [Membru 2] Catalogul jocurilor (copertă + gameplay)
 ├── models/
 │   └── game.model.ts             # Model comun pentru jocuri
 ├── services/
-│   └── audio.service.ts          # [Membru 1 & Membru 3] Serviciu audio partajat
+│   ├── audio.service.ts          # [Membru 1 & Membru 3] Serviciu audio partajat
+│   └── navigation.service.ts     # [Membru 2] Stare rută curentă & helperi navigare
 ├── layout/
 │   ├── header/                   # [Membru 1] Design & slot audio | [Membru 2] Navigare Router & responsiv
 │   └── footer/                   # [Membru 1] Footer principal
 ├── components/
 │   ├── audio-player/             # [Membru 1] Player audio (Play/Stop, volum)
-│   └── game-gallery/             # [Membru 2] Galeria interactivă (hover copertă -> gameplay, responsiv)
+│   ├── game-card/                # [Membru 2] Card interactiv (schimbare [src] la hover/focus/touch)
+│   └── game-gallery/             # [Membru 2] Galeria interactivă (filtrare + grid responsiv)
 └── pages/
     ├── home/                     # [Membru 1] Interfața paginii de pornire
-    └── postcard/                 # [Membru 3] Formular Postcard + validări + oprire automată audio
+    ├── postcard/                 # [Membru 3] Formular Postcard + validări + oprire automată audio
+    └── not-found/                # [Membru 2] Pagină dedicată 404
 ```
 
 ### Repartizarea pe membri

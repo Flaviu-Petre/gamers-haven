@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="nrg-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a081d"/>
+      <stop offset="100%" stop-color="#1b103a"/>
+    </linearGradient>
+    <linearGradient id="nrg-slash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#00f5ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ff2e97"/>
+    </linearGradient>
+    <filter id="nrg-glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#nrg-bg)"/>
+  <!-- Parallax neon city background -->
+  <g fill="#120c2b">
+    <rect x="40" y="90" width="90" height="260"/>
+    <rect x="160" y="130" width="110" height="220"/>
+    <rect x="330" y="80" width="120" height="270"/>
+    <rect x="500" y="115" width="95" height="235"/>
+    <rect x="640" y="75" width="130" height="275"/>
+  </g>
+  <!-- Neon billboard -->
+  <rect x="355" y="110" width="72" height="36" rx="4" fill="#2a0a3d" stroke="#ff2e97" stroke-width="2" filter="url(#nrg-glow)"/>
+  <text x="391" y="133" text-anchor="middle" fill="#ff2e97" font-family="monospace" font-size="14" font-weight="700">NEO-9</text>
+  <!-- 2.5D Bridge floor -->
+  <rect x="0" y="340" width="800" height="110" fill="#100b22"/>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#00f5ff" stroke-width="3" filter="url(#nrg-glow)"/>
+  <g stroke="#291d54" stroke-width="2">
+    <line x1="0" y1="365" x2="800" y2="365"/>
+    <line x1="120" y1="340" x2="70" y2="450"/>
+    <line x1="280" y1="340" x2="250" y2="450"/>
+    <line x1="440" y1="340" x2="450" y2="450"/>
+    <line x1="600" y1="340" x2="650" y2="450"/>
+  </g>
+  <!-- Player Ronin mid-dash -->
+  <g transform="translate(245, 285)">
+    <ellipse cx="0" cy="56" rx="34" ry="8" fill="#00f5ff" opacity="0.28"/>
+    <!-- Motion afterimages -->
+    <path d="M-75,45 L-55,-22 L-35,-22 L-45,45 Z" fill="#00f5ff" opacity="0.18"/>
+    <path d="M-42,45 L-22,-22 L-2,-22 L-12,45 Z" fill="#00f5ff" opacity="0.32"/>
+    <!-- Character -->
+    <polygon points="0,-54 -36,-28 36,-28" fill="#0a071a" stroke="#00f5ff" stroke-width="2"/>
+    <path d="M-16,-26 L18,-26 L28,50 L-22,50 Z" fill="#140c30" stroke="#ff2e97" stroke-width="1.5"/>
+    <rect x="-4" y="-22" width="18" height="4" fill="#00f5ff" filter="url(#nrg-glow)"/>
+  </g>
+  <!-- Energy Katana Arc Slash -->
+  <path d="M275,260 Q410,165 510,275 Q415,245 275,295 Z" fill="url(#nrg-slash)" filter="url(#nrg-glow)"/>
+  <!-- Cyber Droid Enemy getting hit -->
+  <g transform="translate(530, 275)">
+    <ellipse cx="0" cy="66" rx="30" ry="8" fill="#ff2e97" opacity="0.3"/>
+    <rect x="-24" y="-36" width="48" height="62" rx="8" fill="#231238" stroke="#ff3b5c" stroke-width="2.5"/>
+    <rect x="-15" y="-22" width="30" height="10" rx="3" fill="#ff3b5c" filter="url(#nrg-glow)"/>
+    <line x1="-14" y1="26" x2="-20" y2="62" stroke="#9aa0c8" stroke-width="6"/>
+    <line x1="14" y1="26" x2="22" y2="62" stroke="#9aa0c8" stroke-width="6"/>
+    <!-- Enemy HP bar -->
+    <rect x="-30" y="-54" width="60" height="7" rx="3" fill="#1a122e" stroke="#ff3b5c" stroke-width="1"/>
+    <rect x="-29" y="-53" width="22" height="5" rx="2" fill="#ff3b5c"/>
+  </g>
+  <!-- Hit sparks & damage popup -->
+  <g stroke="#fff176" stroke-width="2.5" filter="url(#nrg-glow)">
+    <line x1="490" y1="245" x2="462" y2="215"/><line x1="505" y1="230" x2="525" y2="195"/>
+    <line x1="510" y1="265" x2="555" y2="245"/><line x1="485" y1="280" x2="455" y2="305"/>
+  </g>
+  <text x="548" y="210" fill="#fff176" font-family="Segoe UI, sans-serif" font-size="22" font-weight="900" filter="url(#nrg-glow)">CRIT 420!</text>
+  <!-- IN-GAME HUD TOP LEFT -->
+  <g transform="translate(20, 18)">
+    <rect width="230" height="56" rx="8" fill="#070514" fill-opacity="0.82" stroke="#00f5ff" stroke-opacity="0.5"/>
+    <text x="14" y="20" fill="#00f5ff" font-family="monospace" font-size="11" font-weight="700">HP  860 / 1000</text>
+    <rect x="14" y="26" width="200" height="9" rx="4" fill="#1e173a"/>
+    <rect x="14" y="26" width="172" height="9" rx="4" fill="#ff2e97"/>
+    <rect x="14" y="40" width="140" height="6" rx="3" fill="#1e173a"/>
+    <rect x="14" y="40" width="112" height="6" rx="3" fill="#00f5ff"/>
+  </g>
+  <!-- IN-GAME HUD TOP RIGHT (COMBO) -->
+  <g transform="translate(625, 18)">
+    <rect width="155" height="56" rx="8" fill="#070514" fill-opacity="0.82" stroke="#ff2e97" stroke-opacity="0.6"/>
+    <text x="78" y="26" text-anchor="middle" fill="#ff2e97" font-family="Segoe UI, sans-serif" font-size="20" font-weight="900">24x COMBO</text>
+    <text x="78" y="45" text-anchor="middle" fill="#9beeff" font-family="monospace" font-size="11">SCORE: 048,920</text>
+  </g>
+  <!-- Bottom skill bar -->
+  <g transform="translate(285, 392)">
+    <rect x="0" y="0" width="46" height="42" rx="6" fill="#0d0924" stroke="#00f5ff" stroke-width="1.5"/>
+    <text x="23" y="26" text-anchor="middle" fill="#00f5ff" font-family="monospace" font-size="12" font-weight="700">Q</text>
+    <rect x="58" y="0" width="46" height="42" rx="6" fill="#0d0924" stroke="#ff2e97" stroke-width="1.5"/>
+    <text x="81" y="26" text-anchor="middle" fill="#ff2e97" font-family="monospace" font-size="12" font-weight="700">E</text>
+    <rect x="116" y="0" width="46" height="42" rx="6" fill="#0d0924" stroke="#00f5ff" stroke-width="1.5"/>
+    <text x="139" y="26" text-anchor="middle" fill="#00f5ff" font-family="monospace" font-size="12" font-weight="700">DASH</text>
+    <rect x="174" y="0" width="46" height="42" rx="6" fill="#2b0c3b" stroke="#fff176" stroke-width="1.8"/>
+    <text x="197" y="26" text-anchor="middle" fill="#fff176" font-family="monospace" font-size="12" font-weight="700">ULT</text>
+  </g>
+</svg>

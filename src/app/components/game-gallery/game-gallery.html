@@ -1,5 +1,42 @@
-<section class="gallery-section">
-  <div class="placeholder-box">
-    <strong>TODO (Membru 2):</strong> Galeria interactivă de jocuri (hover: copertă → captură de gameplay) + design responsiv.
+<section class="gallery-section" aria-labelledby="gallery-heading">
+  <div class="gallery-header">
+    <div>
+      <h2 id="gallery-heading">Galeria Interactivă de Jocuri</h2>
+      <p class="gallery-subtitle">
+        Trece cursorul peste coperta oricărui joc pentru a comuta instant la captura de gameplay
+        <span class="count-pill">{{ filteredGames().length }} din {{ allGames.length }} jocuri</span>
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="global-preview-btn"
+      [class.active]="previewAllGameplay()"
+      [attr.aria-pressed]="previewAllGameplay()"
+      (click)="toggleAllGameplay()"
+    >
+      {{ previewAllGameplay() ? '🖼 Arată Coperțile' : '🎮 Previzualizează Gameplay (Toate)' }}
+    </button>
+  </div>
+
+  <div class="filter-bar" role="tablist" aria-label="Filtrare jocuri după gen">
+    @for (genre of genres; track genre) {
+      <button
+        type="button"
+        role="tab"
+        class="filter-pill"
+        [class.is-active]="selectedGenre() === genre"
+        [attr.aria-selected]="selectedGenre() === genre"
+        (click)="selectGenre(genre)"
+      >
+        {{ genre }}
+      </button>
+    }
+  </div>
+
+  <div class="games-grid">
+    @for (game of filteredGames(); track game.id) {
+      <app-game-card [game]="game" [forceGameplay]="previewAllGameplay()" />
+    }
   </div>
 </section>

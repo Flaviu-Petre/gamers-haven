@@ -1,18 +1,48 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">
+    <a class="brand" routerLink="/" (click)="closeMobileMenu()">
       <span class="brand-badge">GH</span>
       <span class="brand-name">Gamer's Haven</span>
     </a>
 
-    <!-- TODO (Membru 2): Înlocuiește cu link-uri Angular Router (routerLink / routerLinkActive) -->
-    <nav class="main-nav" aria-label="Navigare principală">
-      <a class="nav-link" href="/">Acasă</a>
-      <a class="nav-link" href="/postcard">Postcard</a>
+    <nav
+      class="main-nav"
+      [class.is-open]="mobileMenuOpen()"
+      aria-label="Navigare principală"
+    >
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMobileMenu()"
+      >
+        Galerie Jocuri
+      </a>
+      <a
+        class="nav-link nav-link-postcard"
+        routerLink="/postcard"
+        routerLinkActive="is-active"
+        (click)="closeMobileMenu()"
+      >
+        ✉ Postcard
+      </a>
     </nav>
 
     <div class="header-actions">
       <app-audio-player />
+
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-label="Deschide meniul de navigare"
+        (click)="toggleMobileMenu()"
+      >
+        <span class="bar" [class.open]="mobileMenuOpen()"></span>
+        <span class="bar" [class.open]="mobileMenuOpen()"></span>
+        <span class="bar" [class.open]="mobileMenuOpen()"></span>
+      </button>
     </div>
   </div>
 </header>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="ef-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14080c"/>
+      <stop offset="50%" stop-color="#3d1314"/>
+      <stop offset="100%" stop-color="#7c2810"/>
+    </linearGradient>
+    <radialGradient id="ef-sun" cx="50%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#ffb74d" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ff5722" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff5722" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ef-glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#ef-sky)"/>
+  <circle cx="400" cy="220" r="210" fill="url(#ef-sun)"/>
+  <!-- Volcanic mountains & dark citadel -->
+  <polygon points="0,450 130,220 260,340 400,150 540,330 680,210 800,450" fill="#1e0b0d"/>
+  <!-- Citadel spires -->
+  <g fill="#120608">
+    <polygon points="360,260 375,115 390,260"/>
+    <polygon points="392,260 405,85 418,260"/>
+    <polygon points="418,260 432,128 446,260"/>
+    <rect x="355" y="210" width="95" height="90"/>
+  </g>
+  <!-- Glowing citadel eye/portal -->
+  <ellipse cx="405" cy="192" rx="12" ry="22" fill="#ff9800" filter="url(#ef-glow)"/>
+  <!-- Lava rivers -->
+  <path d="M405,270 C395,315 445,355 415,450" stroke="#ff6d00" stroke-width="6" fill="none" filter="url(#ef-glow)"/>
+  <!-- Foreground cliff -->
+  <polygon points="0,350 295,330 350,450 0,450" fill="#0d0507"/>
+  <!-- Hooded Knight silhouette -->
+  <g transform="translate(215, 325)">
+    <path d="M-26,70 L-18,-34 C-12,-62 12,-62 18,-34 L34,70 Z" fill="#180a0c" stroke="#ff8f00" stroke-width="1.5"/>
+    <path d="M-18,-30 C-58,-10 -80,25 -95,70 L-20,65 Z" fill="#230b0d"/>
+    <!-- Greatsword planted in rock with glowing rune -->
+    <rect x="26" y="-58" width="10" height="122" fill="#3a2a2c" stroke="#ffb74d" stroke-width="1"/>
+    <rect x="10" y="-34" width="42" height="8" rx="3" fill="#5d3a2c"/>
+    <line x1="31" y1="-48" x2="31" y2="45" stroke="#ffab40" stroke-width="2.5" filter="url(#ef-glow)"/>
+  </g>
+  <!-- Floating embers -->
+  <g fill="#ffcc80" filter="url(#ef-glow)">
+    <circle cx="140" cy="180" r="3"/><circle cx="265" cy="140" r="2.2"/>
+    <circle cx="545" cy="160" r="3.2"/><circle cx="620" cy="240" r="2.5"/>
+    <circle cx="480" cy="310" r="3.5"/><circle cx="320" cy="260" r="2.5"/>
+    <circle cx="710" cy="130" r="2.8"/><circle cx="95" cy="290" r="2.5"/>
+  </g>
+  <text x="42" y="424" fill="#ffb74d" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="4" opacity="0.9">DARK FANTASY ACTION RPG</text>
+</svg>

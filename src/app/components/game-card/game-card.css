@@ -1,0 +1,254 @@
+.game-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.game-card:hover,
+.game-card.is-gameplay {
+  transform: translateY(-6px);
+  border-color: var(--border-accent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+}
+
+/* Media container (16:9 responsive aspect ratio) */
+.media-wrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #070a14;
+}
+
+.game-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+}
+
+.game-card.is-gameplay .game-image {
+  transform: scale(1.04);
+}
+
+.media-badges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+/* La hover pe gameplay, eliberăm colțurile de sus pentru a lăsa HUD-ul jocului complet vizibil */
+.game-card.is-gameplay .rating-badge {
+  opacity: 0;
+}
+
+.game-card.is-gameplay .media-badges {
+  top: auto;
+  bottom: 0.65rem;
+  left: 0.75rem;
+  right: auto;
+}
+
+.state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(9, 11, 20, 0.78);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.state-badge.live {
+  background: rgba(0, 229, 255, 0.18);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.rating-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(9, 11, 20, 0.8);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.media-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.5rem 0.75rem 0.6rem;
+  background: linear-gradient(to top, rgba(7, 10, 20, 0.92), transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hover-hint {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.85);
+}
+
+.game-card.is-gameplay .hover-hint {
+  margin-left: auto;
+}
+
+.touch-toggle-btn {
+  display: none;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  background: rgba(9, 11, 20, 0.85);
+  color: var(--accent-primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+/* Pe ecrane touch / mobile, butonul de comutare este vizibil direct */
+@media (hover: none), (max-width: 767px) {
+  .hover-hint {
+    display: none;
+  }
+
+  .touch-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+  }
+}
+
+/* Card content */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.78rem;
+}
+
+.genre-chip {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.18);
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+.meta-text {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-title {
+  font-size: 1.22rem;
+  margin: 0 0 0.45rem;
+  color: var(--text-primary);
+}
+
+.game-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 1rem;
+  flex: 1 1 auto;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  font-size: 0.73rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.platform-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.recommend-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.recommend-link:hover {
+  color: var(--accent-primary);
+  transform: translateX(2px);
+}

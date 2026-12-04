@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <filter id="vdg-glow">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="#06091a"/>
+  <!-- Space grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <!-- Asteroids -->
+  <polygon points="105,155 145,135 170,175 135,205 95,190" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <polygon points="620,300 665,285 685,330 645,355 605,335" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <!-- Player Ship (top-down) -->
+  <g transform="translate(260, 260) rotate(-15)">
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+    <polygon points="36,0 -22,-24 -10,0 -22,24" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+    <polygon points="14,0 -6,-7 -2,0 -6,7" fill="#38bdf8" filter="url(#vdg-glow)"/>
+  </g>
+  <!-- Twin cyan plasma lasers -->
+  <g stroke="#22d3ee" stroke-width="4" stroke-linecap="round" filter="url(#vdg-glow)">
+    <line x1="305" y1="238" x2="465" y2="195"/>
+    <line x1="312" y1="258" x2="472" y2="215"/>
+  </g>
+  <!-- Alien Drones -->
+  <g transform="translate(520, 185)">
+    <polygon points="0,-24 24,0 0,24 -24,0" fill="#3b0764" stroke="#f43f5e" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="8" fill="#f43f5e" filter="url(#vdg-glow)"/>
+  </g>
+  <g transform="translate(615, 130)">
+    <polygon points="0,-20 20,0 0,20 -20,0" fill="#3b0764" stroke="#f43f5e" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="6" fill="#f43f5e" filter="url(#vdg-glow)"/>
+  </g>
+  <!-- Enemy neon bullets -->
+  <g fill="#f43f5e" filter="url(#vdg-glow)">
+    <circle cx="445" cy="145" r="5"/><circle cx="410" cy="168" r="5"/>
+    <circle cx="460" cy="260" r="5"/><circle cx="395" cy="295" r="5"/>
+  </g>
+  <!-- TOP HUD -->
+  <rect x="20" y="16" width="760" height="44" rx="8" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="38" y="43" fill="#22d3ee" font-family="monospace" font-size="13" font-weight="700">SHIELD</text>
+  <rect x="102" y="31" width="140" height="14" rx="4" fill="#1e293b"/>
+  <rect x="102" y="31" width="118" height="14" rx="4" fill="#22d3ee"/>
+  <text x="400" y="43" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="14" font-weight="700">SECTOR 04 — WAVE 7</text>
+  <text x="760" y="43" text-anchor="end" fill="#c084fc" font-family="monospace" font-size="14" font-weight="700">PTS 124,500</text>
+</svg>

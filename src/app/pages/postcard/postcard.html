@@ -1,13 +1,22 @@
 <div class="container postcard-page">
+  <a class="back-link" routerLink="/">← Înapoi la Galeria de Jocuri</a>
+
   <section class="postcard-header">
     <h1>Vedere Digitală — Postcard</h1>
     <p>Trimite unui prieten o recomandare de joc din Gamer's Haven.</p>
+
+    @if (game()) {
+      <div class="selected-game-pill">
+        Joc selectat din galerie: <strong>{{ game() }}</strong>
+      </div>
+    }
   </section>
 
   <div class="placeholder-box">
     <strong>TODO (Membru 3):</strong>
     <ul>
       <li>Creează formularul custom de tip Vedere/Scrisoare (Nume, Prenume, Mesaj).</li>
+      <li>Poți pre-completa mesajul folosind semnalul <code>game()</code> primit din ruta <code>/postcard?game=...</code>.</li>
       <li>Adaugă validări dinamice și disable/enable pentru butonul „Trimitere”.</li>
       <li>Oprește automat muzica de fundal prin <code>AudioService.stop()</code> la intrarea pe această pagină.</li>
     </ul>

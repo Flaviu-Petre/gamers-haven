@@ -3,11 +3,20 @@
     <span class="hero-eyebrow">Indie &amp; Action Game Showcase</span>
     <h1>Bun venit în <span class="highlight">Gamer's Haven</span></h1>
     <p class="hero-subtitle">
-      Descoperă jocuri indie și de acțiune atent selectate, ascultă coloana sonoră și trimite prietenilor
-      o vedere digitală personalizată (Postcard).
+      Descoperă jocuri indie și de acțiune atent selectate, treci cursorul peste coperți pentru a vedea
+      gameplay-ul real și trimite prietenilor o vedere digitală personalizată.
     </p>
+
+    <div class="hero-actions">
+      <a class="cta-primary" routerLink="/postcard">
+        ✉ Trimite un Postcard
+      </a>
+      <a class="cta-secondary" href="#game-gallery">
+        Explorează Galeria ↓
+      </a>
+    </div>
   </section>
 
   <!-- Galeria interactivă implementată de Membru 2 -->
-  <app-game-gallery />
+  <app-game-gallery id="game-gallery" />
 </div>

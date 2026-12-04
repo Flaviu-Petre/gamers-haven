@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="fp-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#051024"/>
+      <stop offset="55%" stop-color="#0b2847"/>
+      <stop offset="100%" stop-color="#174a6e"/>
+    </linearGradient>
+    <linearGradient id="fp-aurora" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#34d399" stop-opacity="0.75"/>
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="fp-glow">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#fp-sky)"/>
+  <!-- Aurora Borealis ribbons -->
+  <path d="M40,125 Q220,35 420,110 T780,75 L780,145 Q590,190 420,165 T40,185 Z" fill="url(#fp-aurora)" filter="url(#fp-glow)"/>
+  <!-- Snowy mountain peaks -->
+  <polygon points="0,450 180,175 340,340 520,130 700,320 800,220 800,450" fill="#0d263d"/>
+  <polygon points="520,130 578,215 510,200 480,235 462,210" fill="#bae6fd" opacity="0.85"/>
+  <polygon points="180,175 224,242 175,230 142,248" fill="#bae6fd" opacity="0.75"/>
+  <!-- Foreground snowy cliff -->
+  <polygon points="0,335 320,355 410,450 0,450" fill="#e0f2fe"/>
+  <polygon points="0,355 290,375 360,450 0,450" fill="#7dd3fc" opacity="0.45"/>
+  <!-- Mountaineer Explorer -->
+  <g transform="translate(220, 325)">
+    <path d="M-16,45 L-14,-22 L16,-22 L20,45 Z" fill="#e11d48"/>
+    <circle cx="2" cy="-34" r="12" fill="#0f172a"/>
+    <rect x="-4" y="-37" width="14" height="5" rx="2" fill="#38bdf8"/>
+    <!-- Glowing ice axe -->
+    <line x1="18" y1="-8" x2="48" y2="-45" stroke="#e2e8f0" stroke-width="3"/>
+    <path d="M36,-54 L58,-38" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" filter="url(#fp-glow)"/>
+  </g>
+  <text x="42" y="424" fill="#0c4a6e" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" letter-spacing="4">ARCTIC SURVIVAL ODYSSEY</text>
+</svg>

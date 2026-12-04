@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="hg-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#051821"/>
+      <stop offset="55%" stop-color="#0a2e36"/>
+      <stop offset="100%" stop-color="#071f24"/>
+    </linearGradient>
+    <radialGradient id="hg-lantern" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#34d399" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="hg-glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#hg-bg)"/>
+  <!-- Ancient forest trees -->
+  <g fill="#041318">
+    <rect x="45" y="0" width="58" height="450"/>
+    <rect x="170" y="0" width="36" height="450" opacity="0.7"/>
+    <rect x="595" y="0" width="44" height="450" opacity="0.75"/>
+    <rect x="695" y="0" width="68" height="450"/>
+  </g>
+  <!-- Giant bioluminescent mushrooms -->
+  <g transform="translate(155, 340)">
+    <rect x="-10" y="0" width="20" height="80" fill="#134e4a"/>
+    <path d="M-65,8 C-55,-45 55,-45 65,8 Z" fill="#10b981" opacity="0.85" filter="url(#hg-glow)"/>
+  </g>
+  <g transform="translate(630, 325)">
+    <rect x="-12" y="0" width="24" height="95" fill="#134e4a"/>
+    <path d="M-78,12 C-66,-52 66,-52 78,12 Z" fill="#2dd4bf" opacity="0.8" filter="url(#hg-glow)"/>
+  </g>
+  <!-- Mossy ground -->
+  <path d="M0,375 Q240,340 420,375 T800,365 L800,450 L0,450 Z" fill="#04161a"/>
+  <!-- Woodland Spirit holding lantern -->
+  <circle cx="430" cy="272" r="115" fill="url(#hg-lantern)"/>
+  <g transform="translate(385, 310)">
+    <!-- Cloak -->
+    <path d="M-24,62 L-16,-12 C-10,-32 10,-32 16,-12 L28,62 Z" fill="#0f2933" stroke="#34d399" stroke-width="1.8"/>
+    <!-- Glowing white spirit mask + antlers -->
+    <circle cx="0" cy="-26" r="18" fill="#ecfdf5"/>
+    <circle cx="-6" cy="-26" r="3" fill="#041318"/>
+    <circle cx="6" cy="-26" r="3" fill="#041318"/>
+    <path d="M-8,-42 L-18,-62 M8,-42 L18,-62" stroke="#ecfdf5" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Lantern -->
+    <line x1="16" y1="2" x2="46" y2="-38" stroke="#a7f3d0" stroke-width="2.5"/>
+    <circle cx="46" cy="-38" r="10" fill="#fef08a" filter="url(#hg-glow)"/>
+  </g>
+  <!-- Fireflies -->
+  <g fill="#fef08a" filter="url(#hg-glow)">
+    <circle cx="240" cy="145" r="3"/><circle cx="315" cy="190" r="2.5"/>
+    <circle cx="515" cy="160" r="3.5"/><circle cx="490" cy="255" r="2.5"/>
+    <circle cx="290" cy="285" r="2.2"/><circle cx="565" cy="215" r="2.8"/>
+  </g>
+  <text x="42" y="424" fill="#6ee7b7" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="4" opacity="0.9">HAND-CRAFTED METROIDVANIA</text>
+</svg>

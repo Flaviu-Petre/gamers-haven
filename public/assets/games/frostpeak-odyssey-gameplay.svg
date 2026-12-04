@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <filter id="fpg-glow">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="#0b243b"/>
+  <!-- Northern lights -->
+  <path d="M0,75 Q260,15 520,85 T800,55 L800,115 Q520,145 260,95 T0,130 Z" fill="#34d399" opacity="0.35" filter="url(#fpg-glow)"/>
+  <!-- Ice gorge walls -->
+  <polygon points="0,160 220,255 150,450 0,450" fill="#163c5e"/>
+  <polygon points="800,150 580,255 650,450 800,450" fill="#163c5e"/>
+  <!-- Glowing ice bridge -->
+  <polygon points="180,295 620,295 650,335 150,335" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="2.5"/>
+  <!-- Explorer crossing bridge -->
+  <g transform="translate(385, 278)">
+    <ellipse cx="0" cy="34" rx="18" ry="6" fill="#0c4a6e" opacity="0.45"/>
+    <path d="M-12,32 L-10,-16 L12,-16 L14,32 Z" fill="#e11d48"/>
+    <circle cx="0" cy="-24" r="9" fill="#0f172a"/>
+    <rect x="-6" y="-26" width="12" height="4" fill="#38bdf8"/>
+  </g>
+  <!-- Stamina ring next to character -->
+  <circle cx="428" cy="264" r="14" fill="none" stroke="#1e293b" stroke-width="4"/>
+  <path d="M428,250 A14,14 0 1,1 416,271" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+  <!-- Snowflakes -->
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="120" cy="140" r="2.5"/><circle cx="290" cy="190" r="3"/><circle cx="490" cy="160" r="2.2"/>
+    <circle cx="640" cy="210" r="3"/><circle cx="340" cy="370" r="2.5"/><circle cx="520" cy="380" r="2.5"/>
+  </g>
+  <!-- TOP CENTER COMPASS HUD -->
+  <g transform="translate(260, 16)">
+    <rect width="280" height="36" rx="8" fill="#061726" fill-opacity="0.85" stroke="#7dd3fc" stroke-opacity="0.55"/>
+    <text x="140" y="23" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="13" font-weight="700">W  ·  NW  ·  [N]  ·  NE  ·  E</text>
+  </g>
+  <!-- BOTTOM LEFT WARMTH / TEMP HUD -->
+  <g transform="translate(22, 372)">
+    <rect width="195" height="56" rx="8" fill="#061726" fill-opacity="0.85" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="14" y="22" fill="#7dd3fc" font-family="monospace" font-size="11" font-weight="700">WARMTH  -18°C</text>
+    <rect x="14" y="32" width="166" height="10" rx="4" fill="#1e293b"/>
+    <rect x="14" y="32" width="128" height="10" rx="4" fill="#fb923c"/>
+  </g>
+</svg>

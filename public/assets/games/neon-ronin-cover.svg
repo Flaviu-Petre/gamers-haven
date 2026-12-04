@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="nr-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09061a"/>
+      <stop offset="55%" stop-color="#1d0d3d"/>
+      <stop offset="100%" stop-color="#3b0c4f"/>
+    </linearGradient>
+    <radialGradient id="nr-moon" cx="50%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#ff2e97" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#ff2e97" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ff2e97" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nr-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#00f5ff"/>
+      <stop offset="100%" stop-color="#ff2e97"/>
+    </linearGradient>
+    <filter id="nr-glow">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#nr-sky)"/>
+  <circle cx="410" cy="175" r="170" fill="url(#nr-moon)"/>
+  <circle cx="410" cy="175" r="88" fill="#ff2e97" opacity="0.85"/>
+  <!-- Retro scan cuts in moon -->
+  <g fill="#1d0d3d" opacity="0.7">
+    <rect x="315" y="196" width="190" height="5"/>
+    <rect x="315" y="210" width="190" height="7"/>
+    <rect x="315" y="227" width="190" height="10"/>
+    <rect x="315" y="246" width="190" height="14"/>
+  </g>
+  <!-- Distant neon skyline -->
+  <g fill="#0e0924">
+    <rect x="0" y="210" width="68" height="240"/>
+    <rect x="75" y="160" width="54" height="290"/>
+    <rect x="136" y="235" width="80" height="215"/>
+    <rect x="224" y="180" width="62" height="270"/>
+    <rect x="520" y="170" width="66" height="280"/>
+    <rect x="595" y="220" width="70" height="230"/>
+    <rect x="672" y="145" width="58" height="305"/>
+    <rect x="736" y="195" width="64" height="255"/>
+  </g>
+  <!-- Neon windows & signs -->
+  <g fill="#00f5ff" opacity="0.7">
+    <rect x="88" y="180" width="6" height="45"/>
+    <rect x="102" y="195" width="6" height="35"/>
+    <rect x="240" y="205" width="28" height="4"/>
+    <rect x="240" y="216" width="20" height="4"/>
+    <rect x="536" y="195" width="32" height="5"/>
+    <rect x="688" y="168" width="8" height="65"/>
+  </g>
+  <g fill="#ff2e97" opacity="0.85" filter="url(#nr-glow)">
+    <rect x="150" y="255" width="44" height="7" rx="2"/>
+    <rect x="610" y="244" width="38" height="6" rx="2"/>
+  </g>
+  <!-- Rain streaks -->
+  <g stroke="#00f5ff" stroke-opacity="0.28" stroke-width="1.4">
+    <line x1="90" y1="20" x2="72" y2="95"/><line x1="180" y1="60" x2="162" y2="135"/>
+    <line x1="290" y1="15" x2="272" y2="88"/><line x1="510" y1="45" x2="492" y2="120"/>
+    <line x1="630" y1="25" x2="612" y2="100"/><line x1="740" y1="70" x2="722" y2="145"/>
+    <line x1="360" y1="110" x2="342" y2="185"/><line x1="470" y1="90" x2="452" y2="165"/>
+  </g>
+  <!-- Rooftop ledge -->
+  <polygon points="0,390 800,375 800,450 0,450" fill="#070412"/>
+  <!-- Samurai silhouette -->
+  <g transform="translate(400, 295)">
+    <!-- Flowing neon cape -->
+    <path d="M-24,-35 C-88,-18 -135,10 -158,68 C-98,55 -52,65 -14,95 Z" fill="#130a2e" stroke="#ff2e97" stroke-width="2"/>
+    <!-- Body -->
+    <path d="M-28,95 L-22,-25 L26,-25 L36,95 Z" fill="#080514"/>
+    <!-- Cybernetic shoulder pads -->
+    <polygon points="-42,-28 -12,-36 -8,-12 -36,-8" fill="#1a0e38" stroke="#00f5ff" stroke-width="1.8"/>
+    <polygon points="44,-28 12,-36 8,-12 38,-8" fill="#1a0e38" stroke="#ff2e97" stroke-width="1.8"/>
+    <!-- Conical ronin hat (Kasa) -->
+    <polygon points="0,-92 -78,-42 78,-42" fill="#0b071c" stroke="#00f5ff" stroke-width="2.2"/>
+    <line x1="-65" y1="-46" x2="65" y2="-46" stroke="#ff2e97" stroke-width="2.5" filter="url(#nr-glow)"/>
+    <!-- Glowing cyber visor -->
+    <rect x="-18" y="-38" width="36" height="5" rx="2" fill="#00f5ff" filter="url(#nr-glow)"/>
+    <!-- Katana blade slash -->
+    <path d="M22,4 L225,-120 L232,-112 L28,16 Z" fill="url(#nr-blade)" filter="url(#nr-glow)"/>
+    <rect x="-6" y="4" width="34" height="8" rx="2" transform="rotate(-31 12 8)" fill="#1c1433" stroke="#ff2e97" stroke-width="1.5"/>
+  </g>
+  <!-- Subtle key art framing -->
+  <text x="42" y="424" fill="#00f5ff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="5" opacity="0.85">CYBERPUNK ACTION EDITION</text>
+</svg>

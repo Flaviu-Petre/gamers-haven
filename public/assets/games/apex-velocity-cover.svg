@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="av-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12062e"/>
+      <stop offset="52%" stop-color="#6b1154"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
+    </linearGradient>
+    <linearGradient id="av-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff176"/>
+      <stop offset="55%" stop-color="#ff7043"/>
+      <stop offset="100%" stop-color="#ec407a"/>
+    </linearGradient>
+    <filter id="av-glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="275" fill="url(#av-sky)"/>
+  <circle cx="400" cy="225" r="105" fill="url(#av-sun)"/>
+  <!-- Horizon & retro grid -->
+  <rect x="0" y="265" width="800" height="185" fill="#0c0521"/>
+  <g stroke="#00e5ff" stroke-opacity="0.4" stroke-width="1.5">
+    <line x1="0" y1="265" x2="800" y2="265" stroke-width="2.5"/>
+    <line x1="0" y1="295" x2="800" y2="295"/><line x1="0" y1="335" x2="800" y2="335"/>
+    <line x1="0" y1="385" x2="800" y2="385"/>
+    <line x1="400" y1="265" x2="40" y2="450"/><line x1="400" y1="265" x2="210" y2="450"/>
+    <line x1="400" y1="265" x2="590" y2="450"/><line x1="400" y1="265" x2="760" y2="450"/>
+  </g>
+  <!-- Highway asphalt -->
+  <polygon points="335,265 465,265 650,450 150,450" fill="#17112b"/>
+  <!-- Stylized Hypercar -->
+  <g transform="translate(405, 345)">
+    <ellipse cx="0" cy="42" rx="145" ry="16" fill="#00e5ff" opacity="0.28" filter="url(#av-glow)"/>
+    <path d="M-125,25 L-95,-20 L-35,-42 L55,-42 L115,-12 L135,25 Z" fill="#1e133d" stroke="#00e5ff" stroke-width="2.5"/>
+    <polygon points="-70,-16 -30,-34 45,-34 80,-16" fill="#311b63" stroke="#ff7043" stroke-width="1.5"/>
+    <!-- Glowing neon tail light bar -->
+    <rect x="-112" y="2" width="224" height="9" rx="4" fill="#ff2e63" filter="url(#av-glow)"/>
+    <!-- Exhaust flame -->
+    <polygon points="-60,26 -42,26 -51,46" fill="#00e5ff" filter="url(#av-glow)"/>
+    <polygon points="42,26 60,26 51,46" fill="#00e5ff" filter="url(#av-glow)"/>
+  </g>
+  <text x="42" y="424" fill="#ff9e80" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="5" opacity="0.95">SYNTHWAVE ARCADE RACING</text>
+</svg>

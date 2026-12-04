@@ -2,10 +2,38 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home';
 
 /**
- * Configurația de bază a rutelor.
- * TODO (Membru 2): Configurează arhitectura completă de rutare
- * (Home, Postcard, fallback 404, titluri dinamice și tranziții/navigare).
+ * Arhitectura de rutare a aplicației Gamer's Haven (Membru 2).
+ *
+ * - ''          -> Pagina principală cu Hero, Audio Player și Galeria Interactivă
+ * - 'home'      -> Redirect curat către ''
+ * - 'postcard'  -> Pagina Postcard (încărcată lazy); acceptă query param ?game=...
+ *                  și expune metadata `pauseAudio: true` pentru integrarea Membrului 3
+ * - '**'        -> Pagină dedicată 404 (NotFound) cu navigare rapidă înapoi
  */
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
+  {
+    path: '',
+    component: HomeComponent,
+    title: "Gamer's Haven — Indie & Action Game Showcase",
+    data: { routeKey: 'home', pauseAudio: false },
+  },
+  {
+    path: 'home',
+    redirectTo: '',
+    pathMatch: 'full',
+  },
+  {
+    path: 'postcard',
+    loadComponent: () =>
+      import('./pages/postcard/postcard').then((m) => m.PostcardComponent),
+    title: "Gamer's Haven — Trimite un Postcard",
+    data: { routeKey: 'postcard', pauseAudio: true },
+  },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./pages/not-found/not-found').then((m) => m.NotFoundComponent),
+    title: "Gamer's Haven — Pagină negăsită (404)",
+    data: { routeKey: 'not-found', pauseAudio: false },
+  },
 ];

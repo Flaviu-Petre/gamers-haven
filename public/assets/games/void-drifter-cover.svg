@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="vd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050819"/>
+      <stop offset="50%" stop-color="#171042"/>
+      <stop offset="100%" stop-color="#072c40"/>
+    </linearGradient>
+    <radialGradient id="vd-neb" cx="65%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#050819" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="vd-glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#vd-bg)"/>
+  <rect width="800" height="450" fill="url(#vd-neb)"/>
+  <!-- Starfield -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="70" cy="60" r="1.5"/><circle cx="150" cy="120" r="2"/><circle cx="240" cy="48" r="1.2"/>
+    <circle cx="360" cy="90" r="1.8"/><circle cx="490" cy="55" r="1.4"/><circle cx="720" cy="95" r="2.2"/>
+    <circle cx="660" cy="340" r="1.6"/><circle cx="110" cy="340" r="2"/><circle cx="310" cy="380" r="1.5"/>
+  </g>
+  <!-- Ringed planet -->
+  <g transform="translate(565, 175)">
+    <circle cx="0" cy="0" r="82" fill="#2e1065" stroke="#38bdf8" stroke-width="2" opacity="0.95"/>
+    <ellipse cx="0" cy="0" rx="155" ry="28" transform="rotate(-18)" fill="none" stroke="#22d3ee" stroke-width="6" opacity="0.7"/>
+    <ellipse cx="0" cy="0" rx="135" ry="22" transform="rotate(-18)" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.8"/>
+  </g>
+  <!-- Engine trail -->
+  <path d="M55,345 L285,240" stroke="#22d3ee" stroke-width="10" stroke-linecap="round" opacity="0.6" filter="url(#vd-glow)"/>
+  <path d="M85,365 L295,255" stroke="#a855f7" stroke-width="6" stroke-linecap="round" opacity="0.7" filter="url(#vd-glow)"/>
+  <!-- Sleek Starfighter -->
+  <g transform="translate(335, 225) rotate(-22)">
+    <polygon points="95,0 -55,-56 -28,0 -55,56" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+    <polygon points="48,0 -18,-18 -6,0 -18,18" fill="#38bdf8" filter="url(#vd-glow)"/>
+    <polygon points="-28,-12 -52,-22 -42,0 -52,22 -28,12" fill="#a855f7"/>
+  </g>
+  <text x="42" y="424" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="5" opacity="0.9">SCI-FI SPACE ROGUELIKE</text>
+</svg>

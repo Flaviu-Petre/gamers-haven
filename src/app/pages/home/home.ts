@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { GameGalleryComponent } from '../../components/game-gallery/game-gallery';
 
 /**
@@ -8,7 +9,7 @@ import { GameGalleryComponent } from '../../components/game-gallery/game-gallery
  */
 @Component({
   selector: 'app-home',
-  imports: [GameGalleryComponent],
+  imports: [RouterLink, GameGalleryComponent],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

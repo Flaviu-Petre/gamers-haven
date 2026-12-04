@@ -1,0 +1,77 @@
+<article
+  class="game-card"
+  [class.is-gameplay]="showingGameplay()"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (focusin)="onMouseEnter()"
+  (focusout)="onMouseLeave()"
+>
+  <div class="media-wrapper">
+    <img
+      class="game-image"
+      [src]="currentImageSrc()"
+      [alt]="currentImageAlt()"
+      loading="lazy"
+      width="800"
+      height="450"
+    />
+
+    <div class="media-badges">
+      <span class="state-badge" [class.live]="showingGameplay()">
+        @if (showingGameplay()) {
+          <span class="pulse-dot" aria-hidden="true"></span>
+          GAMEPLAY
+        } @else {
+          COPERTĂ
+        }
+      </span>
+
+      <span class="rating-badge" aria-label="Rating">
+        ★ {{ game().rating.toFixed(1) }}
+      </span>
+    </div>
+
+    <div class="media-footer">
+      <span class="hover-hint">
+        {{ showingGameplay() ? 'Previzualizare gameplay activă' : 'Hover pentru gameplay' }}
+      </span>
+
+      <button
+        type="button"
+        class="touch-toggle-btn"
+        [attr.aria-pressed]="showingGameplay()"
+        (click)="togglePreview()"
+      >
+        {{ showingGameplay() ? 'Vezi Coperta' : 'Vezi Gameplay' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="genre-chip">{{ game().genre }}</span>
+      <span class="meta-text">{{ game().developer }} · {{ game().releaseYear }}</span>
+    </div>
+
+    <h3 class="game-title">{{ game().title }}</h3>
+    <p class="game-desc">{{ game().shortDescription }}</p>
+
+    <div class="tags-row">
+      @for (tag of game().tags; track tag) {
+        <span class="tag">{{ tag }}</span>
+      }
+    </div>
+
+    <div class="card-footer">
+      <span class="platform-label">{{ game().platform }}</span>
+
+      <a
+        class="recommend-link"
+        [routerLink]="['/postcard']"
+        [queryParams]="{ game: game().title }"
+      >
+        Recomandă în Postcard →
+      </a>
+    </div>
+  </div>
+</article>
