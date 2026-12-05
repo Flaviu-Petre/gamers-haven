@@ -1,0 +1,22 @@
+<figure class="postcard">
+  <figcaption class="caption">Previzualizare vedere</figcaption>
+
+  @if (game(); as selected) {
+    <img
+      class="front"
+      [src]="selected.coverImage"
+      [alt]="selected.title + ' — Copertă oficială'"
+      width="800"
+      height="450"
+    />
+  } @else {
+    <div class="front placeholder">Gamer's Haven</div>
+  }
+
+  <div class="back">
+    <span class="stamp" aria-hidden="true">GH</span>
+    <p class="greeting">Salutări din Gamer's Haven!</p>
+    <p class="message" [class.empty]="!text()">{{ text() || 'Mesajul tău va apărea aici…' }}</p>
+    <p class="signature" [class.empty]="!signature()">— {{ signature() || 'Semnătura ta' }}</p>
+  </div>
+</figure>
