@@ -1,6 +1,26 @@
-<!-- TODO (Membru 1): Implementează player-ul audio complet (Play/Stop + control volum) -->
-<div class="audio-stub" title="Audio Player — Membru 1">
-  <button type="button" class="audio-btn" (click)="audio.toggle()">
-    {{ audio.isPlaying() ? '⏹ Stop' : '▶ Soundtrack' }}
+<div class="audio-stub">
+  <button
+    type="button"
+    class="audio-btn"
+    [attr.aria-label]="audio.isPlaying() ? 'Pauză' : 'Redare'"
+    (click)="audio.toggle()"
+  >
+    {{ audio.isPlaying() ? '⏸' : '▶' }}
   </button>
+  <span class="audio-label">Soundtrack</span>
+
+  <label class="volume-control">
+    <span class="volume-icon" aria-hidden="true">{{ volumeIcon() }}</span>
+    <input
+      type="range"
+      class="volume-slider"
+      min="0"
+      max="100"
+      step="1"
+      aria-label="Volum"
+      [value]="audio.volume() * 100"
+      [style.--fill.%]="audio.volume() * 100"
+      (input)="onVolumeInput($event)"
+    />
+  </label>
 </div>

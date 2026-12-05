@@ -1,0 +1,90 @@
+<section class="container game-detail">
+  <a class="back-link" routerLink="/" fragment="game-gallery">← Înapoi la Galerie</a>
+
+  @if (game(); as g) {
+    <article class="detail-card">
+      <div
+        class="detail-media"
+        tabindex="0"
+        role="group"
+        aria-roledescription="carusel"
+        aria-label="Imagini {{ g.title }}"
+        (keydown)="onKey($event)"
+      >
+        @for (slide of slides(); track slide.src; let i = $index) {
+          <img
+            [class.is-active]="i === slideIndex()"
+            [src]="slide.src"
+            [alt]="slide.alt"
+            [attr.aria-hidden]="i !== slideIndex()"
+            width="800"
+            height="450"
+          />
+        }
+
+        <button type="button" class="slide-btn prev" aria-label="Imaginea anterioară" (click)="prev()">
+          ‹
+        </button>
+        <button type="button" class="slide-btn next" aria-label="Imaginea următoare" (click)="next()">
+          ›
+        </button>
+
+        <div class="slide-footer">
+          <div class="dots">
+            @for (slide of slides(); track slide.src; let i = $index) {
+              <button
+                type="button"
+                class="dot"
+                [class.is-active]="i === slideIndex()"
+                [attr.aria-label]="'Arată ' + slide.label"
+                [attr.aria-current]="i === slideIndex()"
+                (click)="goTo(i)"
+              ></button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="meta-row">
+          <span class="genre-chip">{{ g.genre }}</span>
+          <span class="rating">★ {{ g.rating.toFixed(1) }}</span>
+        </div>
+
+        <h1>{{ g.title }}</h1>
+        <p class="detail-desc">{{ g.shortDescription }}</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Dezvoltator</dt>
+            <dd>{{ g.developer }}</dd>
+          </div>
+          <div>
+            <dt>An lansare</dt>
+            <dd>{{ g.releaseYear }}</dd>
+          </div>
+          <div>
+            <dt>Platforme</dt>
+            <dd>{{ g.platform }}</dd>
+          </div>
+        </dl>
+
+        <div class="tags-row">
+          @for (tag of g.tags; track tag) {
+            <span class="tag">{{ tag }}</span>
+          }
+        </div>
+
+        <a class="btn-primary" routerLink="/postcard" [queryParams]="{ game: g.title }">
+          ✉ Recomandă în Postcard
+        </a>
+      </div>
+    </article>
+  } @else {
+    <div class="detail-card missing">
+      <h1>Jocul nu a fost găsit</h1>
+      <p>Nu există niciun joc cu acest identificator în catalog.</p>
+      <a class="btn-primary" routerLink="/" fragment="game-gallery">Vezi toate jocurile</a>
+    </div>
+  }
+</section>

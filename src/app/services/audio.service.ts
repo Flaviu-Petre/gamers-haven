@@ -1,5 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 
+/** Calea fișierului audio de fundal (plasează-l în `public/assets/audio/`). */
+const SOUNDTRACK_SRC = 'assets/audio/soundtrack.mp3';
+
 /**
  * Shared AudioService for Gamer's Haven.
  *
@@ -15,19 +18,30 @@ export class AudioService {
   readonly isPlaying = signal(false);
   readonly volume = signal(0.6);
 
+  private element: HTMLAudioElement | null = null;
+
   play(): void {
-    // TODO (Membru 1): Pornește redarea muzicii de fundal
+    const audio = this.getElement();
     this.isPlaying.set(true);
+    audio.play().catch(() => this.isPlaying.set(false));
   }
 
   stop(): void {
-    // TODO (Membru 1): Oprește redarea și resetează poziția audio
+    if (this.element) {
+      this.element.pause();
+      this.element.currentTime = 0;
+    }
+    this.isPlaying.set(false);
+  }
+
+  pause(): void {
+    this.element?.pause();
     this.isPlaying.set(false);
   }
 
   toggle(): void {
     if (this.isPlaying()) {
-      this.stop();
+      this.pause();
     } else {
       this.play();
     }
@@ -35,7 +49,18 @@ export class AudioService {
 
   setVolume(value: number): void {
     const clamped = Math.max(0, Math.min(1, value));
-    // TODO (Membru 1): Actualizează volumul instanței HTMLAudioElement
+    if (this.element) {
+      this.element.volume = clamped;
+    }
     this.volume.set(clamped);
+  }
+
+  private getElement(): HTMLAudioElement {
+    if (!this.element) {
+      this.element = new Audio(SOUNDTRACK_SRC);
+      this.element.loop = true;
+      this.element.volume = this.volume();
+    }
+    return this.element;
   }
 }

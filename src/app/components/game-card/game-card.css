@@ -203,6 +203,45 @@
   color: var(--text-primary);
 }
 
+/* Stretched link: the title link's ::after covers the whole card, making it all clickable */
+.game-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.game-title a {
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.game-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.game-title a:focus-visible {
+  outline: none;
+}
+
+.game-title a:focus-visible::after {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+.game-card:hover .game-title a {
+  color: var(--accent-primary);
+}
+
+/* Inner interactive elements stay clickable above the stretched link */
+.touch-toggle-btn,
+.recommend-link {
+  position: relative;
+  z-index: 2;
+}
+
 .game-desc {
   font-size: 0.9rem;
   color: var(--text-secondary);

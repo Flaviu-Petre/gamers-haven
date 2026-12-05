@@ -8,6 +8,7 @@ import { HomeComponent } from './pages/home/home';
  * - 'home'      -> Redirect curat către ''
  * - 'postcard'  -> Pagina Postcard (încărcată lazy); acceptă query param ?game=...
  *                  și expune metadata `pauseAudio: true` pentru integrarea Membrului 3
+ * - 'game/:id'  -> Pagina individuală a unui joc (încărcată lazy, date din catalogul local)
  * - '**'        -> Pagină dedicată 404 (NotFound) cu navigare rapidă înapoi
  */
 export const routes: Routes = [
@@ -28,6 +29,13 @@ export const routes: Routes = [
       import('./pages/postcard/postcard').then((m) => m.PostcardComponent),
     title: "Gamer's Haven — Trimite un Postcard",
     data: { routeKey: 'postcard', pauseAudio: true },
+  },
+  {
+    path: 'game/:id',
+    loadComponent: () =>
+      import('./pages/game-detail/game-detail').then((m) => m.GameDetailComponent),
+    title: "Gamer's Haven — Detalii joc",
+    data: { routeKey: 'game-detail', pauseAudio: false },
   },
   {
     path: '**',
