@@ -1,48 +1,41 @@
 .postcard-page {
-  padding: 2.25rem 1.25rem 4rem;
-  max-width: 1080px;
+  padding: 20px 15px 40px;
+  max-width: 1000px;
 }
 
 .back-link {
   display: inline-flex;
   color: var(--accent-primary);
-  font-weight: 600;
-  font-size: 0.92rem;
-  margin-bottom: 1.5rem;
-  transition: transform var(--transition-fast);
-}
-
-.back-link:hover {
-  transform: translateX(-3px);
+  font-size: 14px;
+  margin-bottom: 15px;
 }
 
 .postcard-header {
-  margin-bottom: 1.75rem;
+  margin-bottom: 18px;
 }
 
 .postcard-header p {
   color: var(--text-secondary);
-  margin: 0.25rem 0 0;
+  margin: 4px 0 0;
 }
 
 .selected-game-pill {
   display: inline-block;
-  margin-top: 1rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  background: rgba(255, 46, 151, 0.14);
-  border: 1px solid rgba(255, 46, 151, 0.4);
-  font-size: 0.9rem;
+  margin-top: 10px;
+  padding: 4px 10px;
+  background: #ffcc00;
+  color: #000000;
+  font-size: 14px;
 }
 
 .selected-game-pill strong {
-  color: var(--accent-secondary);
+  color: #000000;
 }
 
 .postcard-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: 15px;
   align-items: start;
 }
 
@@ -54,9 +47,8 @@
 
 .panel {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  border: 2px solid #777777;
+  padding: 15px;
 }
 
 fieldset {
@@ -69,31 +61,30 @@ fieldset {
 .name-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  column-gap: 1rem;
+  column-gap: 10px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1.1rem;
+  gap: 4px;
+  margin-bottom: 12px;
 }
 
 label {
-  font-weight: 600;
-  font-size: 0.9rem;
+  font-weight: bold;
+  font-size: 14px;
 }
 
 input,
 textarea {
   width: 100%;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 0.85rem;
+  background: #ffffff;
+  color: #000000;
+  border: 2px inset #999999;
+  padding: 5px;
   font: inherit;
-  font-size: 1rem;
+  font-size: 14px;
 }
 
 textarea {
@@ -102,57 +93,53 @@ textarea {
 
 input:focus,
 textarea:focus {
-  border-color: var(--accent-primary);
+  background: #ffffe0;
 }
 
 [aria-invalid='true'] {
-  border-color: var(--accent-secondary);
+  border: 2px solid #ff0000;
 }
 
 .field-error {
   margin: 0;
-  color: var(--accent-secondary);
-  font-size: 0.84rem;
+  color: #ff5555;
+  font-size: 13px;
 }
 
 .char-count {
   align-self: flex-end;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
 .char-count.over {
-  color: var(--accent-secondary);
-  font-weight: 700;
+  color: #ff5555;
+  font-weight: bold;
 }
 
 .send-btn {
   width: 100%;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.8rem 1.5rem;
-  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-violet));
-  color: #fff;
-  font-weight: 600;
-  transition:
-    transform var(--transition-fast),
-    opacity var(--transition-fast);
+  border: 2px outset #999999;
+  padding: 8px 15px;
+  background: #dddddd;
+  color: #000000;
+  font-weight: bold;
 }
 
 .send-btn:hover:enabled {
-  transform: translateY(-2px);
+  background: #ffffff;
 }
 
 .send-btn:disabled {
-  opacity: 0.45;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .send-hint,
 .sent-note {
-  margin: 0.75rem 0 0;
+  margin: 10px 0 0;
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-size: 13px;
 }
 
 .sent-panel {
@@ -160,12 +147,12 @@ textarea:focus {
 }
 
 .sent-note {
-  margin: 0 0 1.25rem;
+  margin: 0 0 15px;
 }
 
 .sent-icon {
   display: inline-block;
-  font-size: 2.5rem;
+  font-size: 36px;
   color: var(--accent-success);
 }
 

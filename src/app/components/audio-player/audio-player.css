@@ -1,48 +1,43 @@
 .audio-stub {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 6px;
 }
 
 .audio-btn {
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  /* Fixed square size so swapping the play/pause icon never shifts the header layout */
-  width: 2.1rem;
-  height: 2.1rem;
+  background: #dddddd;
+  color: #000000;
+  border: 2px outset #999999;
+  /* fixed size so the icon swap doesn't move stuff */
+  width: 32px;
+  height: 32px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
-  line-height: 1;
+  font-size: 13px;
   flex-shrink: 0;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .audio-label {
   color: var(--text-secondary);
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 13px;
   white-space: nowrap;
 }
 
 .audio-btn:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+  background: #ffffff;
 }
 
 .volume-control {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 4px;
 }
 
 .volume-icon {
-  font-size: 0.9rem;
-  width: 1.2rem;
+  font-size: 14px;
+  width: 20px;
   text-align: center;
 }
 
@@ -51,32 +46,26 @@
   -webkit-appearance: none;
   appearance: none;
   width: 90px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(
-    to right,
-    var(--accent-primary) var(--fill),
-    var(--border-subtle) var(--fill)
-  );
+  height: 6px;
+  background: linear-gradient(to right, #33a1ff var(--fill), #666666 var(--fill));
   cursor: pointer;
 }
 
 .volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  border: 0;
+  width: 12px;
+  height: 16px;
+  background: #dddddd;
+  border: 1px solid #000000;
 }
 
 .volume-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  border: 0;
+  width: 12px;
+  height: 16px;
+  background: #dddddd;
+  border: 1px solid #000000;
+  border-radius: 0;
 }
 
 @media (max-width: 600px) {
