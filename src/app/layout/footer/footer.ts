@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 
 /**
  * Footer-ul aplicației Gamer's Haven.
- * Responsabil: Membru 1 (elemente vizuale de bază).
  */
 @Component({
   selector: 'app-footer',

@@ -3,14 +3,10 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
 /**
- * Serviciu centralizat de navigare (Membru 2).
+ * Serviciu centralizat de navigare
  *
  * Expune starea curentă a rutei sub formă de Angular Signals și metode
  * helper pentru navigare programatică între pagina principală și Postcard.
- *
- * Notă pentru Membru 3:
- * Poți injecta `NavigationService` și folosi `isPostcardRoute()` într-un `effect()`
- * sau te poți abona la navigarea către `/postcard` pentru a apela `audioService.stop()`.
  */
 @Injectable({
   providedIn: 'root',

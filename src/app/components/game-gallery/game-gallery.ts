@@ -6,8 +6,7 @@ import { GameCardComponent } from '../game-card/game-card';
 type GenreFilter = 'Toate' | GameGenre;
 
 /**
- * Galeria Interactivă de Jocuri (Membru 2).
- *
+ * Galeria interactivă de jocuri.
  * - Afișează cardurile într-un grid responsiv (3 coloane desktop, 2 tabletă, 1 mobil).
  * - Oferă filtrare rapidă după gen și un comutator global Copertă / Gameplay.
  * - Fiecare card schimbă sursa imaginii la hover (copertă -> captură de gameplay).

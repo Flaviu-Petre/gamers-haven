@@ -1,9 +1,7 @@
 import { Game } from '../models/game.model';
 
 /**
- * Catalogul de jocuri Indie & Action afișat în Galeria Interactivă (Membru 2).
- * Fiecare joc are atât o imagine de copertă (`coverImage`), cât și o captură
- * de gameplay cu HUD (`gameplayImage`) care se schimbă dinamic la hover.
+ * Catalogul de jocuri Indie & Action afișat în galeria interactivă 
  */
 export const GAMES_CATALOG: Game[] = [
   {

@@ -2,9 +2,9 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home';
 
 /**
- * Arhitectura de rutare a aplicației Gamer's Haven (Membru 2).
+ * Arhitectura de rutare a aplicației Gamer's Haven.
  *
- * - ''          -> Pagina principală cu Hero, Audio Player și Galeria Interactivă
+ * - ''          -> Pagina principală cu Hero, Audio Player și galeria interactivă
  * - 'home'      -> Redirect curat către ''
  * - 'postcard'  -> Pagina Postcard (încărcată lazy); acceptă query param ?game=...
  *                  și expune metadata `pauseAudio: true` pentru integrarea Membrului 3
