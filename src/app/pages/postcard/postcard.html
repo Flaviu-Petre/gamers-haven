@@ -1,13 +1,13 @@
 <div class="container postcard-page">
-  <a class="back-link" routerLink="/">← Înapoi la Galeria de Jocuri</a>
+  <a class="back-link" routerLink="/">← Back to the Game Gallery</a>
 
   <section class="postcard-header">
-    <h1>Vedere Digitală — Postcard</h1>
-    <p>Trimite unui prieten o recomandare de joc din Gamer's Haven.</p>
+    <h1>Digital Postcard</h1>
+    <p>Send a friend a game recommendation from Gamer's Haven.</p>
 
     @if (selectedGame(); as selected) {
       <div class="selected-game-pill">
-        Joc selectat din galerie: <strong>{{ selected.title }}</strong>
+        Game selected from the gallery: <strong>{{ selected.title }}</strong>
       </div>
     }
   </section>
@@ -15,10 +15,10 @@
   <p class="visually-hidden" aria-live="polite">
     @switch (status()) {
       @case ('sending') {
-        Vederea se trimite.
+        Sending the postcard.
       }
       @case ('sent') {
-        Vederea a fost trimisă.
+        The postcard has been sent.
       }
     }
   </p>
@@ -27,27 +27,27 @@
     @if (status() === 'sent') {
       <section class="panel sent-panel">
         <span class="sent-icon" aria-hidden="true">✓</span>
-        <h2>Vederea a fost trimisă!</h2>
-        <p>Mulțumim, {{ formValue().firstName.trim() }}! Poți vedea alături cum arată.</p>
-        <p class="sent-note">Trimitere simulată: aplicația nu are server de e-mail.</p>
+        <h2>Your postcard has been sent!</h2>
+        <p>Thank you, {{ formValue().firstName.trim() }}! You can see what it looks like alongside.</p>
+        <p class="sent-note">Simulated send: the app has no email server.</p>
         <button #newPostcardButton type="button" class="send-btn" (click)="startNewPostcard()">
-          Trimite altă vedere
+          Send another postcard
         </button>
       </section>
     } @else {
       <form class="panel" [formGroup]="form" (ngSubmit)="send()" novalidate>
         <fieldset [disabled]="status() === 'sending'">
-          <legend class="visually-hidden">Datele vederii</legend>
+          <legend class="visually-hidden">Postcard details</legend>
 
           <div class="name-row">
             <div class="field">
-              <label for="lastName">Nume</label>
+              <label for="lastName">Last name</label>
               <input
                 id="lastName"
                 type="text"
                 formControlName="lastName"
                 autocomplete="family-name"
-                placeholder="Popescu"
+                placeholder="Smith"
                 aria-required="true"
                 [attr.aria-invalid]="!!errorFor('lastName')"
                 [attr.aria-describedby]="errorFor('lastName') ? 'lastName-error' : null"
@@ -58,13 +58,13 @@
             </div>
 
             <div class="field">
-              <label for="firstName">Prenume</label>
+              <label for="firstName">First name</label>
               <input
                 id="firstName"
                 type="text"
                 formControlName="firstName"
                 autocomplete="given-name"
-                placeholder="Ștefan"
+                placeholder="Alex"
                 aria-required="true"
                 [attr.aria-invalid]="!!errorFor('firstName')"
                 [attr.aria-describedby]="errorFor('firstName') ? 'firstName-error' : null"
@@ -76,12 +76,12 @@
           </div>
 
           <div class="field">
-            <label for="message">Mesaj</label>
+            <label for="message">Message</label>
             <textarea
               id="message"
               rows="6"
               formControlName="message"
-              placeholder="Scrie câteva rânduri prietenului tău…"
+              placeholder="Write a few lines to your friend…"
               aria-required="true"
               [attr.aria-invalid]="!!errorFor('message')"
               [attr.aria-describedby]="
@@ -89,7 +89,7 @@
               "
             ></textarea>
             <span class="char-count" id="message-count" [class.over]="messageLength() > messageMax">
-              {{ messageLength() }} / {{ messageMax }} caractere
+              {{ messageLength() }} / {{ messageMax }} characters
             </span>
             @if (errorFor('message'); as error) {
               <p class="field-error" id="message-error">{{ error }}</p>
@@ -97,12 +97,12 @@
           </div>
 
           <button type="submit" class="send-btn" [disabled]="!canSend()">
-            {{ status() === 'sending' ? 'Se trimite…' : '✉ Trimitere' }}
+            {{ status() === 'sending' ? 'Sending…' : '✉ Send' }}
           </button>
 
           @if (invalidFields().length) {
             <p class="send-hint">
-              Pentru a trimite, completează corect: {{ invalidFields().join(', ') }}.
+              To send, correctly fill in: {{ invalidFields().join(', ') }}.
             </p>
           }
         </fieldset>

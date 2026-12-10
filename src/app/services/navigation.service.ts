@@ -3,10 +3,10 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
 /**
- * Serviciu centralizat de navigare
+ * Centralized navigation service
  *
- * Expune starea curentă a rutei sub formă de Angular Signals și metode
- * helper pentru navigare programatică între pagina principală și Postcard.
+ * Exposes the current route state as Angular Signals, plus helper
+ * methods for programmatic navigation between the home page and Postcard.
  */
 @Injectable({
   providedIn: 'root',

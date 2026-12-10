@@ -3,12 +3,12 @@ import { RouterLink } from '@angular/router';
 import { Game } from '../../models/game.model';
 
 /**
- * Card interactiv de joc (Membru 2).
+ * Interactive game card (Member 2).
  *
- * Implementează schimbarea dinamică a sursei imaginii (`[src]`) la hover
- * (copertă -> captură de gameplay), suportă preîncărcare pentru tranziție
- * instantanee, accesibilitate prin tastatură (`focusin`/`focusout`) și
- * comutare prin atingere (`click`) pe dispozitive mobile/touch.
+ * Implements dynamically swapping the image source (`[src]`) on hover
+ * (cover -> gameplay screenshot), preloads for an instant transition,
+ * supports keyboard accessibility (`focusin`/`focusout`) and
+ * tap toggling (`click`) on mobile/touch devices.
  */
 @Component({
   selector: 'app-game-card',
@@ -33,12 +33,12 @@ export class GameCardComponent implements OnInit {
 
   protected readonly currentImageAlt = computed(() =>
     this.showingGameplay()
-      ? `${this.game().title} — Captură de gameplay`
-      : `${this.game().title} — Copertă oficială`,
+      ? `${this.game().title} — Gameplay screenshot`
+      : `${this.game().title} — Official cover`,
   );
 
   ngOnInit(): void {
-    // Preîncărcăm imaginea de gameplay pentru a elimina orice latență la primul hover
+    // Preload the gameplay image to remove any delay on the first hover
     if (typeof Image !== 'undefined') {
       const preload = new Image();
       preload.src = this.game().gameplayImage;

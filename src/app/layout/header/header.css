@@ -28,14 +28,10 @@
   flex-shrink: 0;
 }
 
-.brand-badge {
-  display: inline-block;
-  padding: 6px 8px;
-  background: #33a1ff;
-  color: #000000;
-  font-size: 14px;
-  font-weight: bold;
-  border: 2px solid #ffffff;
+.brand-logo {
+  display: block;
+  height: 40px;
+  width: auto;
 }
 
 .main-nav {
@@ -111,8 +107,8 @@
     font-size: 16px;
   }
 
-  .brand-badge {
-    font-size: 12px;
+  .brand-logo {
+    height: 32px;
   }
 
   .menu-toggle {

@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AudioPlayerComponent } from '../../components/audio-player/audio-player';
 
 /**
- * Header principal al aplicației Gamer's Haven.
+ * Main header of the Gamer's Haven app.
  */
 @Component({
   selector: 'app-header',

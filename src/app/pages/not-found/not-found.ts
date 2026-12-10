@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
- * Pagină dedicată 404 (Not Found) pentru rute inexistente (Membru 2).
+ * Dedicated 404 (Not Found) page for routes that do not exist (Member 2).
  */
 @Component({
   selector: 'app-not-found',

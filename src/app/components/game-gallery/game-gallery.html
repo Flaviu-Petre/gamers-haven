@@ -1,10 +1,10 @@
 <section class="gallery-section" aria-labelledby="gallery-heading">
   <div class="gallery-header">
     <div>
-      <h2 id="gallery-heading">Galeria Interactivă de Jocuri</h2>
+      <h2 id="gallery-heading">Interactive Game Gallery</h2>
       <p class="gallery-subtitle">
-        Trece cursorul peste coperta oricărui joc pentru a comuta instant la captura de gameplay
-        <span class="count-pill">{{ filteredGames().length }} din {{ allGames.length }} jocuri</span>
+        Hover over any game's cover to instantly switch to its gameplay screenshot
+        <span class="count-pill">{{ filteredGames().length }} of {{ allGames.length }} games</span>
       </p>
     </div>
 
@@ -15,11 +15,11 @@
       [attr.aria-pressed]="previewAllGameplay()"
       (click)="toggleAllGameplay()"
     >
-      {{ previewAllGameplay() ? '🖼 Arată Coperțile' : '🎮 Previzualizează Gameplay (Toate)' }}
+      {{ previewAllGameplay() ? '🖼 Show Covers' : '🎮 Preview Gameplay (All)' }}
     </button>
   </div>
 
-  <div class="filter-bar" role="tablist" aria-label="Filtrare jocuri după gen">
+  <div class="filter-bar" role="tablist" aria-label="Filter games by genre">
     @for (genre of genres; track genre) {
       <button
         type="button"

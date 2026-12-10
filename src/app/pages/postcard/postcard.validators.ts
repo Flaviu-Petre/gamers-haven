@@ -3,12 +3,12 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 export const NAME_LIMITS = { min: 2, max: 40 } as const;
 export const MESSAGE_LIMITS = { min: 10, max: 300 } as const;
 
-/** Litere (inclusiv diacritice), separate prin spații, cratimă sau apostrof. */
+/** Letters (including diacritics), separated by spaces, hyphens or apostrophes. */
 export const NAME_PATTERN = /^[\p{L}\p{M}]+(?:(?: +|[-'’])[\p{L}\p{M}]+)*$/u;
 
 /**
- * Validează un câmp text ignorând spațiile de la început și sfârșit,
- * astfel încât un câmp completat doar cu spații este considerat gol.
+ * Validates a text field while ignoring leading and trailing whitespace,
+ * so a field filled with only spaces is treated as empty.
  */
 export function trimmedText(limits: { min: number; max: number }, pattern?: RegExp): ValidatorFn {
   return (control: AbstractControl<string>): ValidationErrors | null => {

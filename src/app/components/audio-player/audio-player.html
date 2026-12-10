@@ -2,7 +2,7 @@
   <button
     type="button"
     class="audio-btn"
-    [attr.aria-label]="audio.isPlaying() ? 'Pauză' : 'Redare'"
+    [attr.aria-label]="audio.isPlaying() ? 'Pause' : 'Play'"
     (click)="audio.toggle()"
   >
     {{ audio.isPlaying() ? '⏸' : '▶' }}
@@ -17,7 +17,7 @@
       min="0"
       max="100"
       step="1"
-      aria-label="Volum"
+      aria-label="Volume"
       [value]="audio.volume() * 100"
       [style.--fill.%]="audio.volume() * 100"
       (input)="onVolumeInput($event)"

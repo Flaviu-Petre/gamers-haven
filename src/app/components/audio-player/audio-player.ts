@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { AudioService } from '../../services/audio.service';
 
 /**
- * Player Audio: Play/Stop + bară de volum.
+ * Audio Player: Play/Stop + volume bar.
  */
 @Component({
   selector: 'app-audio-player',

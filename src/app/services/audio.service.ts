@@ -1,15 +1,15 @@
 import { Injectable, signal } from '@angular/core';
 
-/** Calea fișierului audio de fundal (plasează-l în `public/assets/audio/`). */
+/** Path of the background audio file (place it in `public/assets/audio/`). */
 const SOUNDTRACK_SRC = 'assets/audio/soundtrack.mp3';
 
 /**
  * Shared AudioService for Gamer's Haven.
  *
- * - Membru 1: Implementează încărcarea fișierului audio (HTMLAudioElement),
- *   Play/Stop real și controlul volumului.
- * - Membru 3: Poate injecta acest serviciu și apela `stop()` automat
- *   la navigarea pe pagina Postcard.
+ * - Member 1: Implements loading the audio file (HTMLAudioElement),
+ *   real Play/Stop and volume control.
+ * - Member 3: Can inject this service and call `stop()` automatically
+ *   when navigating to the Postcard page.
  */
 @Injectable({
   providedIn: 'root',

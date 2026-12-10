@@ -3,13 +3,13 @@ import { GAMES_CATALOG } from '../../data/games.data';
 import { GameGenre } from '../../models/game.model';
 import { GameCardComponent } from '../game-card/game-card';
 
-type GenreFilter = 'Toate' | GameGenre;
+type GenreFilter = 'All' | GameGenre;
 
 /**
- * Galeria interactivă de jocuri.
- * - Afișează cardurile într-un grid responsiv (3 coloane desktop, 2 tabletă, 1 mobil).
- * - Oferă filtrare rapidă după gen și un comutator global Copertă / Gameplay.
- * - Fiecare card schimbă sursa imaginii la hover (copertă -> captură de gameplay).
+ * Interactive game gallery.
+ * - Shows the cards in a responsive grid (3 columns desktop, 2 tablet, 1 mobile).
+ * - Offers quick filtering by genre and a global Cover / Gameplay toggle.
+ * - Each card swaps its image source on hover (cover -> gameplay screenshot).
  */
 @Component({
   selector: 'app-game-gallery',
@@ -20,7 +20,7 @@ type GenreFilter = 'Toate' | GameGenre;
 export class GameGalleryComponent {
   protected readonly allGames = GAMES_CATALOG;
   protected readonly genres: GenreFilter[] = [
-    'Toate',
+    'All',
     'Action',
     'RPG',
     'Sci-Fi',
@@ -28,12 +28,12 @@ export class GameGalleryComponent {
     'Racing',
   ];
 
-  protected readonly selectedGenre = signal<GenreFilter>('Toate');
+  protected readonly selectedGenre = signal<GenreFilter>('All');
   protected readonly previewAllGameplay = signal<boolean>(false);
 
   protected readonly filteredGames = computed(() => {
     const genre = this.selectedGenre();
-    if (genre === 'Toate') {
+    if (genre === 'All') {
       return this.allGames;
     }
     return this.allGames.filter((game) => game.genre === genre);

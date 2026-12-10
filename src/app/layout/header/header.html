@@ -1,14 +1,14 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" routerLink="/" (click)="closeMobileMenu()">
-      <span class="brand-badge">GH</span>
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="65" height="40" />
       <span class="brand-name">Gamer's Haven</span>
     </a>
 
     <nav
       class="main-nav"
       [class.is-open]="mobileMenuOpen()"
-      aria-label="Navigare principală"
+      aria-label="Main navigation"
     >
       <a
         class="nav-link"
@@ -17,7 +17,7 @@
         [routerLinkActiveOptions]="{ exact: true }"
         (click)="closeMobileMenu()"
       >
-        Galerie Jocuri
+        Game Gallery
       </a>
       <a
         class="nav-link nav-link-postcard"
@@ -36,7 +36,7 @@
         type="button"
         class="menu-toggle"
         [attr.aria-expanded]="mobileMenuOpen()"
-        aria-label="Deschide meniul de navigare"
+        aria-label="Open the navigation menu"
         (click)="toggleMobileMenu()"
       >
         <span class="bar" [class.open]="mobileMenuOpen()"></span>

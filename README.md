@@ -1,70 +1,70 @@
 # Gamer's Haven — Indie & Action Game Showcase
 
-Proiect web realizat în **Angular**, dedicat jocurilor video Indie & Action, cu o galerie interactivă (efect hover copertă → gameplay), player muzical pentru coloana sonoră și pagină dedicată „Postcard” pentru trimiterea unei vederi digitale.
+A web project built with **Angular**, dedicated to Indie & Action video games, with an interactive gallery (cover → gameplay hover effect), a music player for the soundtrack and a dedicated "Postcard" page for sending a digital postcard.
 
 ---
 
-## Pornire rapidă (pentru toți membrii)
+## Quick start (for all members)
 
-### Cerințe
-- **Node.js** (v20 / v22 / v24) și **npm**
+### Requirements
+- **Node.js** (v20 / v22 / v24) and **npm**
 
-### Instalare și rulare locală
+### Install and run locally
 ```bash
-git clone <URL_REPO_GITHUB>
+git clone <GITHUB_REPO_URL>
 cd gamers-haven
 npm install
 npm start
 ```
-Aplicația va porni pe [http://localhost:4200](http://localhost:4200).
+The app will start at [http://localhost:4200](http://localhost:4200).
 
-### Build de verificare
+### Verification build
 ```bash
 npm run build
 ```
 
 ---
 
-## Structura proiectului și repartizarea sarcinilor
+## Project structure and task assignment
 
-Fiecare membru are foldere și fișiere dedicate pentru a evita conflictele în Git:
+Each member has dedicated folders and files to avoid Git conflicts:
 
 ```text
 src/app/
-├── app.routes.ts                 # [Membru 2] Sistemul de rutare Angular (Home, Postcard lazy, 404)
+├── app.routes.ts                 # [Member 2] Angular routing system (Home, lazy Postcard, 404)
 ├── data/
-│   └── games.data.ts             # [Membru 2] Catalogul jocurilor (copertă + gameplay)
+│   └── games.data.ts             # [Member 2] Game catalog (cover + gameplay)
 ├── models/
-│   └── game.model.ts             # Model comun pentru jocuri
+│   └── game.model.ts             # Shared game model
 ├── services/
-│   ├── audio.service.ts          # [Membru 1 & Membru 3] Serviciu audio partajat
-│   └── navigation.service.ts     # [Membru 2] Stare rută curentă & helperi navigare
+│   ├── audio.service.ts          # [Member 1 & Member 3] Shared audio service
+│   └── navigation.service.ts     # [Member 2] Current route state & navigation helpers
 ├── layout/
-│   ├── header/                   # [Membru 1] Design & slot audio | [Membru 2] Navigare Router & responsiv
-│   └── footer/                   # [Membru 1] Footer principal
+│   ├── header/                   # [Member 1] Design & audio slot | [Member 2] Router navigation & responsive
+│   └── footer/                   # [Member 1] Main footer
 ├── components/
-│   ├── audio-player/             # [Membru 1] Player audio (Play/Stop, volum)
-│   ├── game-card/                # [Membru 2] Card interactiv (schimbare [src] la hover/focus/touch)
-│   └── game-gallery/             # [Membru 2] Galeria interactivă (filtrare + grid responsiv)
+│   ├── audio-player/             # [Member 1] Audio player (Play/Stop, volume)
+│   ├── game-card/                # [Member 2] Interactive card ([src] swap on hover/focus/touch)
+│   └── game-gallery/             # [Member 2] Interactive gallery (filtering + responsive grid)
 └── pages/
-    ├── home/                     # [Membru 1] Interfața paginii de pornire
-    ├── postcard/                 # [Membru 3] Formular Postcard + validări + oprire automată audio
-    └── not-found/                # [Membru 2] Pagină dedicată 404
+    ├── home/                     # [Member 1] Home page UI
+    ├── postcard/                 # [Member 3] Postcard form + validation + automatic audio stop
+    └── not-found/                # [Member 2] Dedicated 404 page
 ```
 
-### Repartizarea pe membri
-1. **Membru 1 — Pagina de pornire și Player-ul Audio**
-   - Interfața principală (`pages/home/`, `layout/header/`, `layout/footer/`).
-   - Player audio funcțional cu Play/Stop și volum (`components/audio-player/`, `services/audio.service.ts`).
-2. **Membru 2 — Rutare și Galeria interactivă**
-   - Configurarea arhitecturii de rutare Angular (`app.routes.ts`, legături `routerLink` între Home și Postcard).
-   - Galeria interactivă cu schimbarea sursei imaginii la hover (copertă → gameplay) și design responsiv multi-device (`components/game-gallery/`).
-3. **Membru 3 — Pagina Postcard și Stări Dinamice**
-   - Pagina custom „Vedere / Scrisoare” cu formular interactiv: Nume, Prenume, Mesaj (`pages/postcard/`).
-   - Stări și validări dinamice (enable/disable buton Trimitere, oprirea automată a muzicii de fundal la intrarea pe `/postcard` folosind `AudioService.stop()`).
+### Assignment by member
+1. **Member 1 — Home Page and Audio Player**
+   - Main interface (`pages/home/`, `layout/header/`, `layout/footer/`).
+   - Working audio player with Play/Stop and volume (`components/audio-player/`, `services/audio.service.ts`).
+2. **Member 2 — Routing and the Interactive Gallery**
+   - Setting up the Angular routing architecture (`app.routes.ts`, `routerLink` links between Home and Postcard).
+   - Interactive gallery that swaps the image source on hover (cover → gameplay) with a responsive multi-device design (`components/game-gallery/`).
+3. **Member 3 — Postcard Page and Dynamic States**
+   - Custom "Postcard / Letter" page with an interactive form: Last name, First name, Message (`pages/postcard/`).
+   - Dynamic states and validation (enabling/disabling the Send button, automatically stopping the background music when entering `/postcard` using `AudioService.stop()`).
 
 ---
 
-## Livrabile comune
-- **Raport UX/UI**: Fiecare membru redactează secțiunea aferentă componentelor proprii.
-- **Prezentare PPT**: Fiecare membru adaugă slide-urile proprii cu explicații tehnice și capturi din aplicație.
+## Shared deliverables
+- **UX/UI report**: Each member writes the section covering their own components.
+- **PPT presentation**: Each member adds their own slides with technical explanations and screenshots from the app.

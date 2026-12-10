@@ -2,8 +2,8 @@ import { Component, computed, input } from '@angular/core';
 import { Game } from '../../../models/game.model';
 
 /**
- * Previzualizarea live a vederii digitale (Membru 3).
- * Componentă pur de prezentare: primește datele formularului prin input-uri.
+ * Live preview of the digital postcard (Member 3).
+ * Purely presentational component: receives the form data through inputs.
  */
 @Component({
   selector: 'app-postcard-preview',

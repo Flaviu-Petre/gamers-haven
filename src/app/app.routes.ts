@@ -2,14 +2,14 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home';
 
 /**
- * Arhitectura de rutare a aplicației Gamer's Haven.
+ * Routing architecture of the Gamer's Haven app.
  *
- * - ''          -> Pagina principală cu Hero, Audio Player și galeria interactivă
- * - 'home'      -> Redirect curat către ''
- * - 'postcard'  -> Pagina Postcard (încărcată lazy); acceptă query param ?game=...
- *                  și expune metadata `pauseAudio: true` pentru integrarea Membrului 3
- * - 'game/:id'  -> Pagina individuală a unui joc (încărcată lazy, date din catalogul local)
- * - '**'        -> Pagină dedicată 404 (NotFound) cu navigare rapidă înapoi
+ * - ''          -> Main page with the Hero, Audio Player and the interactive gallery
+ * - 'home'      -> Clean redirect to ''
+ * - 'postcard'  -> Postcard page (lazy loaded); accepts the ?game=... query param
+ *                  and exposes `pauseAudio: true` metadata for Member 3's integration
+ * - 'game/:id'  -> Individual game page (lazy loaded, data from the local catalog)
+ * - '**'        -> Dedicated 404 page (NotFound) with quick navigation back
  */
 export const routes: Routes = [
   {
@@ -27,21 +27,21 @@ export const routes: Routes = [
     path: 'postcard',
     loadComponent: () =>
       import('./pages/postcard/postcard').then((m) => m.PostcardComponent),
-    title: "Gamer's Haven — Trimite un Postcard",
+    title: "Gamer's Haven — Send a Postcard",
     data: { routeKey: 'postcard', pauseAudio: true },
   },
   {
     path: 'game/:id',
     loadComponent: () =>
       import('./pages/game-detail/game-detail').then((m) => m.GameDetailComponent),
-    title: "Gamer's Haven — Detalii joc",
+    title: "Gamer's Haven — Game details",
     data: { routeKey: 'game-detail', pauseAudio: false },
   },
   {
     path: '**',
     loadComponent: () =>
       import('./pages/not-found/not-found').then((m) => m.NotFoundComponent),
-    title: "Gamer's Haven — Pagină negăsită (404)",
+    title: "Gamer's Haven — Page not found (404)",
     data: { routeKey: 'not-found', pauseAudio: false },
   },
 ];

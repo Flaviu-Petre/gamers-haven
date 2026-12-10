@@ -22,7 +22,7 @@
           <span class="pulse-dot" aria-hidden="true"></span>
           GAMEPLAY
         } @else {
-          COPERTĂ
+          COVER
         }
       </span>
 
@@ -33,7 +33,7 @@
 
     <div class="media-footer">
       <span class="hover-hint">
-        {{ showingGameplay() ? 'Previzualizare gameplay activă' : 'Hover pentru gameplay' }}
+        {{ showingGameplay() ? 'Gameplay preview active' : 'Hover for gameplay' }}
       </span>
 
       <button
@@ -42,7 +42,7 @@
         [attr.aria-pressed]="showingGameplay()"
         (click)="togglePreview()"
       >
-        {{ showingGameplay() ? 'Vezi Coperta' : 'Vezi Gameplay' }}
+        {{ showingGameplay() ? 'View Cover' : 'View Gameplay' }}
       </button>
     </div>
   </div>
@@ -72,7 +72,7 @@
         [routerLink]="['/postcard']"
         [queryParams]="{ game: game().title }"
       >
-        Recomandă în Postcard →
+        Recommend in a Postcard →
       </a>
     </div>
   </div>

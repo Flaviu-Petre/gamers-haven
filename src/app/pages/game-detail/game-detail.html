@@ -1,5 +1,5 @@
 <section class="container game-detail">
-  <a class="back-link" routerLink="/" fragment="game-gallery">← Înapoi la Galerie</a>
+  <a class="back-link" routerLink="/" fragment="game-gallery">← Back to the Gallery</a>
 
   @if (game(); as g) {
     <article class="detail-card">
@@ -7,8 +7,8 @@
         class="detail-media"
         tabindex="0"
         role="group"
-        aria-roledescription="carusel"
-        aria-label="Imagini {{ g.title }}"
+        aria-roledescription="carousel"
+        aria-label="{{ g.title }} images"
         (keydown)="onKey($event)"
       >
         @for (slide of slides(); track slide.src; let i = $index) {
@@ -22,10 +22,10 @@
           />
         }
 
-        <button type="button" class="slide-btn prev" aria-label="Imaginea anterioară" (click)="prev()">
+        <button type="button" class="slide-btn prev" aria-label="Previous image" (click)="prev()">
           ‹
         </button>
-        <button type="button" class="slide-btn next" aria-label="Imaginea următoare" (click)="next()">
+        <button type="button" class="slide-btn next" aria-label="Next image" (click)="next()">
           ›
         </button>
 
@@ -36,7 +36,7 @@
                 type="button"
                 class="dot"
                 [class.is-active]="i === slideIndex()"
-                [attr.aria-label]="'Arată ' + slide.label"
+                [attr.aria-label]="'Show ' + slide.label"
                 [attr.aria-current]="i === slideIndex()"
                 (click)="goTo(i)"
               ></button>
@@ -56,15 +56,15 @@
 
         <dl class="facts">
           <div>
-            <dt>Dezvoltator</dt>
+            <dt>Developer</dt>
             <dd>{{ g.developer }}</dd>
           </div>
           <div>
-            <dt>An lansare</dt>
+            <dt>Release year</dt>
             <dd>{{ g.releaseYear }}</dd>
           </div>
           <div>
-            <dt>Platforme</dt>
+            <dt>Platforms</dt>
             <dd>{{ g.platform }}</dd>
           </div>
         </dl>
@@ -76,15 +76,15 @@
         </div>
 
         <a class="btn-primary" routerLink="/postcard" [queryParams]="{ game: g.title }">
-          ✉ Recomandă în Postcard
+          ✉ Recommend in a Postcard
         </a>
       </div>
     </article>
   } @else {
     <div class="detail-card missing">
-      <h1>Jocul nu a fost găsit</h1>
-      <p>Nu există niciun joc cu acest identificator în catalog.</p>
-      <a class="btn-primary" routerLink="/" fragment="game-gallery">Vezi toate jocurile</a>
+      <h1>Game not found</h1>
+      <p>There is no game with this ID in the catalog.</p>
+      <a class="btn-primary" routerLink="/" fragment="game-gallery">See all games</a>
     </div>
   }
 </section>

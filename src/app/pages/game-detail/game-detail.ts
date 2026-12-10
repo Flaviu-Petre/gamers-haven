@@ -6,8 +6,8 @@ import { map } from 'rxjs';
 import { GAMES_CATALOG } from '../../data/games.data';
 
 /**
- * Pagina individuală a unui joc (`/game/:id`).
- * Datele sunt luate din catalogul local, fără backend.
+ * Individual game page (`/game/:id`).
+ * Data comes from the local catalog, with no backend.
  */
 @Component({
   selector: 'app-game-detail',
@@ -27,13 +27,13 @@ export class GameDetailComponent {
 
   protected readonly slideIndex = signal(0);
 
-  /** Imaginile jocului, în ordinea în care se parcurg în carusel. */
+  /** The game's images, in the order they appear in the carousel. */
   protected readonly slides = computed(() => {
     const g = this.game();
     return g
       ? [
-          { src: g.gameplayImage, alt: `${g.title} — Captură de gameplay`, label: 'Gameplay' },
-          { src: g.coverImage, alt: `${g.title} — Copertă oficială`, label: 'Copertă' },
+          { src: g.gameplayImage, alt: `${g.title} — Gameplay screenshot`, label: 'Gameplay' },
+          { src: g.coverImage, alt: `${g.title} — Official cover`, label: 'Cover' },
         ]
       : [];
   });
@@ -66,7 +66,7 @@ export class GameDetailComponent {
   }
 
   constructor() {
-    // Revenim la primul slide când se schimbă jocul (navigare între pagini de joc)
+    // Go back to the first slide when the game changes (navigating between game pages)
     effect(() => {
       this.gameId();
       this.slideIndex.set(0);
@@ -75,7 +75,7 @@ export class GameDetailComponent {
     effect(() => {
       const game = this.game();
       this.titleService.setTitle(
-        game ? `Gamer's Haven — ${game.title}` : "Gamer's Haven — Joc negăsit",
+        game ? `Gamer's Haven — ${game.title}` : "Gamer's Haven — Game not found",
       );
     });
   }

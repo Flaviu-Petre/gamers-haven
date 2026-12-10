@@ -3,9 +3,9 @@ import { RouterLink } from '@angular/router';
 import { GameGalleryComponent } from '../../components/game-gallery/game-gallery';
 
 /**
- * Pagina de pornire (Home) a aplicației Gamer's Haven.
- * - Membru 1: Designul secțiunii hero, structura vizuală principală și integrarea player-ului audio.
- * - Membru 2: Galeria interactivă (<app-game-gallery />) și rutarea către Postcard.
+ * Home page of the Gamer's Haven app.
+ * - Member 1: Hero section design, main visual structure and audio player integration.
+ * - Member 2: Interactive gallery (<app-game-gallery />) and routing to Postcard.
  */
 @Component({
   selector: 'app-home',

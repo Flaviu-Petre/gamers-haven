@@ -1,7 +1,7 @@
 import { Game } from '../models/game.model';
 
 /**
- * Catalogul de jocuri Indie & Action afișat în galeria interactivă 
+ * Catalog of Indie & Action games shown in the interactive gallery
  */
 export const GAMES_CATALOG: Game[] = [
   {
@@ -12,7 +12,7 @@ export const GAMES_CATALOG: Game[] = [
     rating: 9.4,
     developer: 'KuroByte Studio',
     shortDescription:
-      'Hack-and-slash cyberpunk ultra-rapid pe acoperișurile plouate ale unui Neo-Tokyo futurist, cu combo-uri de katana și parry precis.',
+      'Lightning-fast cyberpunk hack-and-slash across the rain-soaked rooftops of a futuristic Neo-Tokyo, with katana combos and precise parries.',
     coverImage: 'assets/games/neon-ronin-cover.svg',
     gameplayImage: 'assets/games/neon-ronin-gameplay.svg',
     tags: ['Cyberpunk', 'Hack & Slash', 'Fast-Paced'],
@@ -26,7 +26,7 @@ export const GAMES_CATALOG: Game[] = [
     rating: 9.1,
     developer: 'Ashen Forge',
     shortDescription:
-      'Action-RPG izometric dark fantasy în care explorezi citadele vulcanice, înfrunți gardieni de piatră și stăpânești vrăji de foc.',
+      'Isometric dark fantasy action RPG where you explore volcanic citadels, face stone guardians and master fire spells.',
     coverImage: 'assets/games/emberfall-chronicles-cover.svg',
     gameplayImage: 'assets/games/emberfall-chronicles-gameplay.svg',
     tags: ['Dark Fantasy', 'Boss Fights', 'Isometric'],
@@ -40,7 +40,7 @@ export const GAMES_CATALOG: Game[] = [
     rating: 8.9,
     developer: 'Nebula Nine',
     shortDescription:
-      'Roguelike spațial twin-stick cu lupte frenetice prin nebuloase, upgrade-uri modulare pentru navă și valuri tactice de drone.',
+      'Twin-stick space roguelike with frantic battles through nebulae, modular ship upgrades and tactical drone waves.',
     coverImage: 'assets/games/void-drifter-cover.svg',
     gameplayImage: 'assets/games/void-drifter-gameplay.svg',
     tags: ['Roguelike', 'Bullet Hell', 'Space'],
@@ -54,7 +54,7 @@ export const GAMES_CATALOG: Game[] = [
     rating: 9.6,
     developer: 'Mosslight Games',
     shortDescription:
-      'Metroidvania ilustrat manual într-o pădure bioluminescentă plină de secrete, platforming fluid și o coloană sonoră atmosferică.',
+      'Hand-drawn metroidvania set in a bioluminescent forest full of secrets, with fluid platforming and an atmospheric soundtrack.',
     coverImage: 'assets/games/hollow-grove-cover.svg',
     gameplayImage: 'assets/games/hollow-grove-gameplay.svg',
     tags: ['Metroidvania', 'Hand-Drawn', 'Exploration'],
@@ -68,7 +68,7 @@ export const GAMES_CATALOG: Game[] = [
     rating: 8.8,
     developer: 'SynthDrive Lab',
     shortDescription:
-      'Curse arcade synthwave la peste 300 km/h prin tuneluri neon și autostrăzi de coastă, cu drift-uri spectaculoase și nitro.',
+      'Synthwave arcade racing at over 300 km/h through neon tunnels and coastal highways, with spectacular drifts and nitro.',
     coverImage: 'assets/games/apex-velocity-cover.svg',
     gameplayImage: 'assets/games/apex-velocity-gameplay.svg',
     tags: ['Synthwave', 'Arcade', 'High Speed'],
@@ -82,7 +82,7 @@ export const GAMES_CATALOG: Game[] = [
     rating: 9.2,
     developer: 'Aurora Peak',
     shortDescription:
-      'Aventură indie de supraviețuire sub aurora boreală: escaladează poduri de gheață, gestionează căldura și descoperă monoliți antici.',
+      'Indie survival adventure under the northern lights: climb ice bridges, manage your warmth and discover ancient monoliths.',
     coverImage: 'assets/games/frostpeak-odyssey-cover.svg',
     gameplayImage: 'assets/games/frostpeak-odyssey-gameplay.svg',
     tags: ['Survival', 'Adventure', 'Atmospheric'],

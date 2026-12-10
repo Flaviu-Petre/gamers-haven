@@ -23,24 +23,24 @@ type PostcardStatus = 'editing' | 'sending' | 'sent';
 type FieldName = 'lastName' | 'firstName' | 'message';
 
 const FIELD_LABELS: Record<FieldName, string> = {
-  lastName: 'Nume',
-  firstName: 'Prenume',
-  message: 'Mesaj',
+  lastName: 'Last name',
+  firstName: 'First name',
+  message: 'Message',
 };
 
-/** Durata trimiterii simulate (aplicația nu are backend). */
+/** Duration of the simulated send (the app has no backend). */
 const SEND_DELAY_MS = 1000;
 
 /**
- * Pagina Postcard ("Vedere / Scrisoare digitală").
+ * Postcard page ("Digital postcard / letter").
  *
- * Responsabil: Membru 3
- * - Formular interactiv cu Nume, Prenume, Mesaj și previzualizare live a vederii.
- * - Stări și validări dinamice (butonul "Trimitere" este dezactivat până la completarea corectă).
- * - Oprirea automată a muzicii de fundal (prin AudioService.stop()) la accesarea paginii.
+ * Owner: Member 3
+ * - Interactive form with Last name, First name, Message and a live postcard preview.
+ * - Dynamic states and validation (the "Send" button stays disabled until the form is filled in correctly).
+ * - Background music stops automatically (via AudioService.stop()) when the page is opened.
  *
- * Integrare cu rutarea (Membru 2):
- * - Primește automat query param-ul `?game=<Titlu>` prin `withComponentInputBinding()`.
+ * Routing integration (Member 2):
+ * - Automatically receives the `?game=<Title>` query param via `withComponentInputBinding()`.
  */
 @Component({
   selector: 'app-postcard',
@@ -49,7 +49,7 @@ const SEND_DELAY_MS = 1000;
   styleUrl: './postcard.css',
 })
 export class PostcardComponent {
-  /** Titlul jocului pre-selectat din galerie via /postcard?game=... (Membru 2 -> Membru 3) */
+  /** Title of the game pre-selected from the gallery via /postcard?game=... (Member 2 -> Member 3) */
   readonly game = input<string | undefined>(undefined);
 
   private readonly destroyRef = inject(DestroyRef);
@@ -65,7 +65,7 @@ export class PostcardComponent {
     message: ['', trimmedText(MESSAGE_LIMITS)],
   });
 
-  /** Valorile formularului ca semnal, ca interfața să se actualizeze și fără zone.js. */
+  /** The form values as a signal, so the UI updates even without zone.js. */
   protected readonly formValue = toSignal(
     this.form.valueChanges.pipe(map(() => this.form.getRawValue())),
     { initialValue: this.form.getRawValue() },
@@ -73,7 +73,7 @@ export class PostcardComponent {
 
   protected readonly status = signal<PostcardStatus>('editing');
 
-  /** Doar titlurile din catalog sunt acceptate; alte valori din URL sunt ignorate. */
+  /** Only titles from the catalog are accepted; other values from the URL are ignored. */
   protected readonly selectedGame = computed(() =>
     GAMES_CATALOG.find((entry) => entry.title === this.game()),
   );
@@ -81,7 +81,7 @@ export class PostcardComponent {
   protected readonly messageLength = computed(() => this.formValue().message.trim().length);
 
   protected readonly invalidFields = computed(() => {
-    this.formValue(); // dependență: validitatea se recalculează la fiecare modificare
+    this.formValue(); // dependency: validity is recomputed on every change
     return (Object.keys(FIELD_LABELS) as FieldName[])
       .filter((name) => this.form.controls[name].invalid)
       .map((name) => FIELD_LABELS[name]);
@@ -92,10 +92,10 @@ export class PostcardComponent {
   );
 
   constructor() {
-    // Cerință: muzica de fundal se oprește automat la intrarea pe /postcard.
+    // Requirement: background music stops automatically when entering /postcard.
     inject(AudioService).stop();
 
-    // Reacționează la schimbarea jocului din URL, inclusiv când pagina este deja deschisă.
+    // React to the game changing in the URL, including when the page is already open.
     effect(() => {
       this.selectedGame();
       untracked(() => {
@@ -107,11 +107,11 @@ export class PostcardComponent {
       });
     });
 
-    // După trimitere, formularul dispare: mutăm focusul pe următoarea acțiune.
+    // After sending, the form disappears: move focus to the next action.
     effect(() => this.newPostcardButton()?.nativeElement.focus({ preventScroll: true }));
   }
 
-  /** Mesajul de eroare al unui câmp, afișat doar după ce utilizatorul a trecut prin el. */
+  /** A field's error message, shown only after the user has visited the field. */
   protected errorFor(name: FieldName): string | null {
     const control = this.form.controls[name];
     if (!control.touched || !control.errors) {
@@ -122,15 +122,15 @@ export class PostcardComponent {
     const limits = name === 'message' ? MESSAGE_LIMITS : NAME_LIMITS;
 
     if (control.errors['required']) {
-      return `Câmpul „${label}” este obligatoriu.`;
+      return `The "${label}" field is required.`;
     }
     if (control.errors['pattern']) {
-      return `Câmpul „${label}” poate conține doar litere, spații, cratimă sau apostrof.`;
+      return `The "${label}" field can only contain letters, spaces, hyphens or apostrophes.`;
     }
     if (control.errors['minlength']) {
-      return `Câmpul „${label}” trebuie să aibă cel puțin ${limits.min} caractere.`;
+      return `The "${label}" field must be at least ${limits.min} characters long.`;
     }
-    return `Câmpul „${label}” poate avea cel mult ${limits.max} de caractere.`;
+    return `The "${label}" field can be at most ${limits.max} characters long.`;
   }
 
   protected send(): void {
@@ -151,7 +151,7 @@ export class PostcardComponent {
     this.applySuggestedMessage();
   }
 
-  /** Propune un mesaj pentru jocul selectat, fără a suprascrie textul scris de utilizator. */
+  /** Suggests a message for the selected game without overwriting text the user wrote. */
   private applySuggestedMessage(): void {
     const control = this.form.controls.message;
     if (control.dirty) {
@@ -161,7 +161,7 @@ export class PostcardComponent {
     const game = this.selectedGame();
     control.setValue(
       game
-        ? `Salut! Îți recomand să încerci „${game.title}”, l-am descoperit pe Gamer's Haven.`
+        ? `Hi! I recommend you try "${game.title}", I discovered it on Gamer's Haven.`
         : '',
     );
   }

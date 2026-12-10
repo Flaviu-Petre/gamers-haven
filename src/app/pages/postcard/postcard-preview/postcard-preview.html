@@ -1,11 +1,11 @@
 <figure class="postcard">
-  <figcaption class="caption">Previzualizare vedere</figcaption>
+  <figcaption class="caption">Postcard preview</figcaption>
 
   @if (game(); as selected) {
     <img
       class="front"
       [src]="selected.coverImage"
-      [alt]="selected.title + ' — Copertă oficială'"
+      [alt]="selected.title + ' — Official cover'"
       width="800"
       height="450"
     />
@@ -15,8 +15,8 @@
 
   <div class="back">
     <span class="stamp" aria-hidden="true">GH</span>
-    <p class="greeting">Salutări din Gamer's Haven!</p>
-    <p class="message" [class.empty]="!text()">{{ text() || 'Mesajul tău va apărea aici…' }}</p>
-    <p class="signature" [class.empty]="!signature()">— {{ signature() || 'Semnătura ta' }}</p>
+    <p class="greeting">Greetings from Gamer's Haven!</p>
+    <p class="message" [class.empty]="!text()">{{ text() || 'Your message will appear here…' }}</p>
+    <p class="signature" [class.empty]="!signature()">— {{ signature() || 'Your signature' }}</p>
   </div>
 </figure>

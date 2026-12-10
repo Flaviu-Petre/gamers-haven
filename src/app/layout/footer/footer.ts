@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 /**
- * Footer-ul aplicației Gamer's Haven.
+ * Footer of the Gamer's Haven app.
  */
 @Component({
   selector: 'app-footer',
